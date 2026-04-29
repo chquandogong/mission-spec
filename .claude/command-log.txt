@@ -1,0 +1,2 @@
+2026-04-30T01:34:01+09:00 jq -e '.hooks.PreToolUse[] | .hooks[] | .command' /home/chquan/.claude/settings.json
+2026-04-30T01:34:02+09:00 ls -l /home/chquan/.claude/hooks/block-dangerous.sh /home/chquan/.claude/hooks/log-commands.sh /home/chquan/.claude/hooks/protect-files.sh /home/chquan/.claude/hooks/require-tests-for-pr.sh /home/chquan/.claude/hooks/auto-commit.sh
