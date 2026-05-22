@@ -244,5 +244,27 @@ describe("generateContext", () => {
       ).length;
       expect(commitsLineCount).toBe(2);
     });
+
+    it("marks unbound criterion when done_when_refs is missing", () => {
+      writeMission(tempDir, {
+        title: "Unbound",
+        goal: "test",
+        done_when: ["bound criterion", "unbound criterion"],
+        done_when_refs: [{ index: 0, kind: "eval-ref", value: "some_eval" }],
+        evals: [
+          {
+            name: "some_eval",
+            type: "automated",
+            command: "x",
+            pass_criteria: "exit 0",
+          },
+        ],
+      });
+      const result = generateContext(tempDir);
+      expect(result.markdown).toContain("- bound criterion");
+      expect(result.markdown).toContain("  ↳ eval: some_eval");
+      expect(result.markdown).toContain("- unbound criterion");
+      expect(result.markdown).toContain("  ↳ eval: **(unbound)**");
+    });
   });
 });

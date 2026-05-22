@@ -39,6 +39,7 @@ timeline:
       modified:
         - "src/commands/context.ts: add renderDoneWhenChain + compareSemverDesc helpers; refactor history load to top of generateContext"
         - "tests/commands/context.test.ts: add writeHistory helper + Done When claim-chain happy-path test (2 commits worth of test refinement)"
+        - "tests/commands/context.test.ts: add unbound criterion drift marker test (Task 2 of plan)"
       removed: []
     done_when_delta:
       added: []
