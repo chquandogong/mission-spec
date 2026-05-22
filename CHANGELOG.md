@@ -6,21 +6,13 @@ Run `npm run changelog` to regenerate.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
-## [1.23.1] - 2026-05-22
-_Remove dead optional chaining on e.done_when_delta (type-vs-runtime mismatch) and tighten happy-path test to assert both criteria get commits rendered._
-
-### Changed
-
-- src/commands/context.ts: remove ?. on e.done_when_delta and ?? [] fallbacks (non-optional per type + normalizeHistoryData guarantee)
-- tests/commands/context.test.ts: assert commits line appears exactly twice in happy-path test
-
 ## [1.23.0] - 2026-05-22
 _Add renderDoneWhenChain to ms-context so each done_when criterion renders with its eval binding and recent commits from history._
 
 ### Changed
 
 - src/commands/context.ts: add renderDoneWhenChain + compareSemverDesc helpers; refactor history load to top of generateContext
-- tests/commands/context.test.ts: add writeHistory helper + Done When claim-chain happy-path test
+- tests/commands/context.test.ts: add writeHistory helper + Done When claim-chain happy-path test (2 commits worth of test refinement)
 
 ## [1.22.2] - 2026-04-29
 _Make the GitHub Packages mirror render the English README by default and prevent locale switch links from resolving to package-page 404s._
