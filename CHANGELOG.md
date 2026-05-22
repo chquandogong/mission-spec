@@ -17,6 +17,7 @@ _Add renderDoneWhenChain to ms-context so each done_when criterion renders with 
 - tests/commands/context.test.ts: add no-commits-in-history drift marker tests (Task 3 of plan)
 - tests/commands/context.test.ts: add cap (+N more), semver-numeric sort, and 5 edge case tests (Tasks 4-6 bundled)
 - mission.yaml: title + version 1.22.2 → 1.23.0; added done_when[11] + done_when_refs[11] + evals item ms_context_chain_functional; lineage.total_revisions 65 → 66 (Tasks 7-8 bundled)
+- mission-history.yaml: final v1.23.0 attribution backfill (Task 11; closes commit chain)
 
 ## [1.22.2] - 2026-04-29
 _Make the GitHub Packages mirror render the English README by default and prevent locale switch links from resolving to package-page 404s._

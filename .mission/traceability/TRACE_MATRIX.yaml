@@ -82,7 +82,7 @@ requirements:
       - "src/schema/validator.ts"
       - "src/adapters/platforms.ts"
     tests:
-      - "tests/ (총 378 tests across 25 files)"
+      - "tests/ (총 389 tests across 25 files)"
 
   - criterion: "cross_platform_verifies"
     eval_type: "automated"
@@ -151,7 +151,7 @@ decision_trace:
       - "mission.yaml: constraints[0] unchanged (MDR-001 + MDR-005 consistent)"
     related_history: ["MSC-2026-04-17-009"]
 
-# ── 테스트 파일 → 모듈 매핑 (v1.21.14 working tree 기준, 25 files / 378 tests) ──
+# ── 테스트 파일 → 모듈 매핑 (v1.23.0 working tree 기준, 25 files / 389 tests) ──
 
 test_coverage:
   - test_file: "tests/schema.test.ts"
@@ -275,7 +275,7 @@ test_coverage:
       ]
 
   - test_file: "tests/commands/context.test.ts"
-    cases: 8
+    cases: 19
     covers: [context]
     categories:
       [
@@ -286,6 +286,17 @@ test_coverage:
         "API",
         "minimal",
         "error",
+        "claim-chain: criterion + eval binding + recent commits (v1.23.0)",
+        "claim-chain: unbound eval drift marker (v1.23.0)",
+        "claim-chain: no matching history entries (v1.23.0)",
+        "claim-chain: empty related_commits (v1.23.0)",
+        "claim-chain: cap at 3 + +N more (v1.23.0)",
+        "claim-chain: semver sort (v1.23.0)",
+        "claim-chain: missing mission-history.yaml (v1.23.0)",
+        "claim-chain: no extra sub-lines for uncovered criteria (v1.23.0)",
+        "claim-chain: duplicate criterion (v1.23.0)",
+        "claim-chain: whitespace trim (v1.23.0)",
+        "claim-chain: legacy entry without done_when_delta (v1.23.0)",
       ]
 
   - test_file: "tests/commands/decide.test.ts"
