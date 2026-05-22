@@ -238,6 +238,11 @@ describe("generateContext", () => {
       expect(result.markdown).toContain("  ↳ commits: abc1234, def5678");
       expect(result.markdown).toContain("- ms-eval computes pass/fail");
       expect(result.markdown).toContain("  ↳ eval: ms_eval_functional");
+      // criterion 1 must also have its commits rendered, not just criterion 0
+      const commitsLineCount = (
+        result.markdown.match(/  ↳ commits: abc1234, def5678/g) ?? []
+      ).length;
+      expect(commitsLineCount).toBe(2);
     });
   });
 });

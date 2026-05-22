@@ -4,15 +4,57 @@
 
 meta:
   mission_id: "mission-spec"
-  mission_title: "Mission Spec v1.23.0 — ms-context done_when claim-chain (§MINOR)"
+  mission_title: "Mission Spec v1.23.1 — ms-context chain type-vs-runtime fix + test tightening (§PATCH)"
   tracking_since: "2026-04-02"
   tracking_mode: "semantic-version + commit-backed"
-  total_revisions: 66
-  latest_version: "1.23.0"
+  total_revisions: 67
+  latest_version: "1.23.1"
 
 # ─── 변경 이력 (최신 → 과거 순) ───
 
 timeline:
+  - change_id: "MSC-2026-05-22-002"
+    semantic_version: "1.23.1"
+    change_sequence: 71
+    date: "2026-05-22"
+    author: "Claude Sonnet 4.6"
+    contributors: ["Claude Sonnet 4.6"]
+    change_type: "patch"
+    motivation_type: "refactor"
+    persistence: "permanent"
+    intent: "Remove dead optional chaining on e.done_when_delta (type-vs-runtime mismatch) and tighten happy-path test to assert both criteria get commits rendered."
+    decision: |
+      e.done_when_delta is typed as non-optional in HistoryEntry and always
+      backfilled by normalizeHistoryData before loadHistory returns.
+      The ?. optional chain was dead defensive code that misleads readers.
+      Removed it and the redundant ?? [] fallbacks on .added and .modified.
+
+      Added a regex count assertion in the happy-path test that verifies the
+      commits line appears exactly twice (once per criterion), preventing silent
+      regressions in per-index commit lookup for indices > 0.
+
+      SemVer: §PATCH — internal refactor + test hardening; no behaviour change.
+    changes:
+      added: []
+      modified:
+        - "src/commands/context.ts: remove ?. on e.done_when_delta and ?? [] fallbacks (non-optional per type + normalizeHistoryData guarantee)"
+        - "tests/commands/context.test.ts: assert commits line appears exactly twice in happy-path test"
+      removed: []
+    done_when_delta:
+      added: []
+      modified: []
+      removed: []
+    impact_scope:
+      schema: false
+      skills: false
+      api: false
+      tests: true
+      docs: false
+      runtime: false
+    breaking: false
+    risk: "low — pure refactor; normalizeHistoryData guarantee confirmed by grep"
+    related_commits: []
+
   - change_id: "MSC-2026-05-22-001"
     semantic_version: "1.23.0"
     change_sequence: 70

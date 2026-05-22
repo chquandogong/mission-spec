@@ -226,8 +226,8 @@ function renderDoneWhenChain(
 
     const trimmedCriterion = criterion.trim();
     const matched = timeline.filter((e) => {
-      const added = (e.done_when_delta?.added ?? []).map((s) => s.trim());
-      const modified = (e.done_when_delta?.modified ?? []).map((s) => s.trim());
+      const added = e.done_when_delta.added.map((s) => s.trim());
+      const modified = e.done_when_delta.modified.map((s) => s.trim());
       return (
         added.includes(trimmedCriterion) || modified.includes(trimmedCriterion)
       );
