@@ -41,6 +41,7 @@ timeline:
         - "tests/commands/context.test.ts: add writeHistory helper + Done When claim-chain happy-path test (2 commits worth of test refinement)"
         - "tests/commands/context.test.ts: add unbound criterion drift marker test (Task 2 of plan)"
         - "tests/commands/context.test.ts: add no-commits-in-history drift marker tests (Task 3 of plan)"
+        - "tests/commands/context.test.ts: add cap (+N more), semver-numeric sort, and 5 edge case tests (Tasks 4-6 bundled)"
       removed: []
     done_when_delta:
       added: []
@@ -55,7 +56,7 @@ timeline:
       runtime: true
     breaking: false
     risk: "low — additive output change; existing section structure preserved"
-    related_commits: ["3735216", "dca2545", "39d7355"]
+    related_commits: ["3735216", "dca2545", "39d7355", "a9e4cc8"]
 
   - change_id: "MSC-2026-04-29-003"
     semantic_version: "1.22.2"

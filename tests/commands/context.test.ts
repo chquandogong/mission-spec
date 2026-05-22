@@ -316,5 +316,164 @@ describe("generateContext", () => {
         "  ↳ commits: **(no commits in history)**",
       );
     });
+
+    it("caps commits at 3 and appends +N more", () => {
+      writeMission(tempDir, {
+        title: "Cap Test",
+        goal: "test",
+        done_when: ["high-traffic criterion"],
+      });
+      writeHistory(tempDir, [
+        {
+          semantic_version: "1.2.0",
+          date: "2026-04-03",
+          done_when_delta_modified: ["high-traffic criterion"],
+          related_commits: ["aaa1111", "bbb2222", "ccc3333"],
+        },
+        {
+          semantic_version: "1.1.0",
+          date: "2026-04-02",
+          done_when_delta_modified: ["high-traffic criterion"],
+          related_commits: ["ddd4444", "eee5555"],
+        },
+      ]);
+      const result = generateContext(tempDir);
+      expect(result.markdown).toContain(
+        "  ↳ commits: aaa1111, bbb2222, ccc3333 +2 more",
+      );
+    });
+
+    it("orders matched entries by semantic version numerically (1.21.13 > 1.21.7)", () => {
+      writeMission(tempDir, {
+        title: "Semver Sort",
+        goal: "test",
+        done_when: ["versioned criterion"],
+      });
+      writeHistory(tempDir, [
+        {
+          semantic_version: "1.21.7",
+          date: "2026-04-23",
+          done_when_delta_modified: ["versioned criterion"],
+          related_commits: ["01d7aaa", "01d7bbb"],
+        },
+        {
+          semantic_version: "1.21.13",
+          date: "2026-04-24",
+          done_when_delta_modified: ["versioned criterion"],
+          related_commits: ["1e713aa"],
+        },
+      ]);
+      const result = generateContext(tempDir);
+      // 1e713aa (from v1.21.13) must come before 01d7aaa (from v1.21.7) in the rendered output
+      const idxNewer = result.markdown.indexOf("1e713aa");
+      const idxOlder = result.markdown.indexOf("01d7aaa");
+      expect(idxNewer).toBeGreaterThan(-1);
+      expect(idxOlder).toBeGreaterThan(-1);
+      expect(idxNewer).toBeLessThan(idxOlder);
+    });
+
+    it("renders chain even when mission-history.yaml is absent", () => {
+      writeMission(tempDir, {
+        title: "No History",
+        goal: "test",
+        done_when: ["criterion-without-history"],
+        done_when_refs: [{ index: 0, kind: "eval-ref", value: "e1" }],
+        evals: [
+          {
+            name: "e1",
+            type: "automated",
+            command: "x",
+            pass_criteria: "exit 0",
+          },
+        ],
+      });
+      const result = generateContext(tempDir);
+      expect(result.markdown).toContain("- criterion-without-history");
+      expect(result.markdown).toContain("  ↳ eval: e1");
+      expect(result.markdown).toContain(
+        "  ↳ commits: **(no commits in history)**",
+      );
+    });
+
+    it("emits no extra chain sub-lines for criteria beyond the list", () => {
+      // done_when requires minItems:1 in schema; use a single criterion with no refs/history.
+      // Verifies that chain sub-lines appear only for the declared criteria and not extra ones.
+      writeMission(tempDir, {
+        title: "Single Criterion",
+        goal: "test",
+        done_when: ["sole criterion"],
+      });
+      const result = generateContext(tempDir);
+      expect(result.markdown).toContain("### Done When");
+      expect(result.markdown).toContain("- sole criterion");
+      // Only one ↳ eval: and one ↳ commits: line — no phantom entries
+      const evalLines = (result.markdown.match(/  ↳ eval:/g) ?? []).length;
+      const commitLines = (result.markdown.match(/  ↳ commits:/g) ?? []).length;
+      expect(evalLines).toBe(1);
+      expect(commitLines).toBe(1);
+    });
+
+    it("renders identical chain twice for duplicate criterion", () => {
+      writeMission(tempDir, {
+        title: "Duplicate",
+        goal: "test",
+        done_when: ["repeated", "repeated"],
+      });
+      writeHistory(tempDir, [
+        {
+          semantic_version: "1.0.0",
+          date: "2026-04-01",
+          done_when_delta_added: ["repeated"],
+          related_commits: ["dab1111"],
+        },
+      ]);
+      const result = generateContext(tempDir);
+      const occurrences = (result.markdown.match(/↳ commits: dab1111\b/g) ?? [])
+        .length;
+      expect(occurrences).toBe(2);
+    });
+
+    it("matches criterion after trimming whitespace differences", () => {
+      writeMission(tempDir, {
+        title: "Trim",
+        goal: "test",
+        done_when: ["criterion-with-trim"],
+      });
+      writeHistory(tempDir, [
+        {
+          semantic_version: "1.0.0",
+          date: "2026-04-01",
+          done_when_delta_added: ["  criterion-with-trim  "],
+          related_commits: ["0cafe11"],
+        },
+      ]);
+      const result = generateContext(tempDir);
+      expect(result.markdown).toContain("  ↳ commits: 0cafe11");
+    });
+
+    it("handles timeline entry that lacks done_when_delta (legacy entry)", () => {
+      writeMission(tempDir, {
+        title: "Legacy Entry",
+        goal: "test",
+        done_when: ["criterion-with-legacy-history"],
+      });
+      // Use writeHistory but inject a legacy entry: it will have done_when_delta with empty
+      // arrays, which is the closest synthetic equivalent of a "legacy" entry under our schema.
+      // Subject criterion is NOT in the delta, so matching yields no commits.
+      writeHistory(tempDir, [
+        {
+          semantic_version: "0.1.0",
+          date: "2026-01-01",
+          // intentionally no done_when_delta_added / done_when_delta_modified
+          related_commits: ["1e9ac01"],
+        },
+      ]);
+      const result = generateContext(tempDir);
+      // 1e9ac01 must NOT appear because the legacy entry doesn't claim the criterion in its delta.
+      expect(result.markdown).not.toContain("1e9ac01");
+      expect(result.markdown).toContain(
+        "  ↳ commits: **(no commits in history)**",
+      );
+    });
   });
 });
