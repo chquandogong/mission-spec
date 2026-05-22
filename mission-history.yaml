@@ -40,6 +40,7 @@ timeline:
         - "src/commands/context.ts: add renderDoneWhenChain + compareSemverDesc helpers; refactor history load to top of generateContext"
         - "tests/commands/context.test.ts: add writeHistory helper + Done When claim-chain happy-path test (2 commits worth of test refinement)"
         - "tests/commands/context.test.ts: add unbound criterion drift marker test (Task 2 of plan)"
+        - "tests/commands/context.test.ts: add no-commits-in-history drift marker tests (Task 3 of plan)"
       removed: []
     done_when_delta:
       added: []
@@ -54,7 +55,7 @@ timeline:
       runtime: true
     breaking: false
     risk: "low — additive output change; existing section structure preserved"
-    related_commits: ["3735216", "dca2545"]
+    related_commits: ["3735216", "dca2545", "39d7355"]
 
   - change_id: "MSC-2026-04-29-003"
     semantic_version: "1.22.2"

@@ -266,5 +266,55 @@ describe("generateContext", () => {
       expect(result.markdown).toContain("- unbound criterion");
       expect(result.markdown).toContain("  ↳ eval: **(unbound)**");
     });
+
+    it("marks criterion with no matching history entries", () => {
+      writeMission(tempDir, {
+        title: "No History Match",
+        goal: "test",
+        done_when: ["orphan criterion"],
+        done_when_refs: [{ index: 0, kind: "eval-ref", value: "e1" }],
+        evals: [
+          {
+            name: "e1",
+            type: "automated",
+            command: "x",
+            pass_criteria: "exit 0",
+          },
+        ],
+      });
+      writeHistory(tempDir, [
+        {
+          semantic_version: "1.0.0",
+          date: "2026-04-01",
+          done_when_delta_added: ["different criterion"],
+          related_commits: ["aaa1111"],
+        },
+      ]);
+      const result = generateContext(tempDir);
+      expect(result.markdown).toContain("- orphan criterion");
+      expect(result.markdown).toContain(
+        "  ↳ commits: **(no commits in history)**",
+      );
+    });
+
+    it("marks criterion when matching entries have empty related_commits", () => {
+      writeMission(tempDir, {
+        title: "Empty Commits",
+        goal: "test",
+        done_when: ["entry-exists criterion"],
+      });
+      writeHistory(tempDir, [
+        {
+          semantic_version: "1.0.0",
+          date: "2026-04-01",
+          done_when_delta_added: ["entry-exists criterion"],
+          related_commits: [],
+        },
+      ]);
+      const result = generateContext(tempDir);
+      expect(result.markdown).toContain(
+        "  ↳ commits: **(no commits in history)**",
+      );
+    });
   });
 });

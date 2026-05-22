@@ -14,6 +14,7 @@ _Add renderDoneWhenChain to ms-context so each done_when criterion renders with 
 - src/commands/context.ts: add renderDoneWhenChain + compareSemverDesc helpers; refactor history load to top of generateContext
 - tests/commands/context.test.ts: add writeHistory helper + Done When claim-chain happy-path test (2 commits worth of test refinement)
 - tests/commands/context.test.ts: add unbound criterion drift marker test (Task 2 of plan)
+- tests/commands/context.test.ts: add no-commits-in-history drift marker tests (Task 3 of plan)
 
 ## [1.22.2] - 2026-04-29
 _Make the GitHub Packages mirror render the English README by default and prevent locale switch links from resolving to package-page 404s._
