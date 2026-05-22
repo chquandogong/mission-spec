@@ -2,10 +2,10 @@
 # 이 파일이 Mission Spec의 첫 번째 실증(dogfooding)입니다.
 
 mission:
-  title: "Mission Spec v1.22.2 — GitHub Packages README default fix (§PATCH)"
+  title: "Mission Spec v1.23.0 — ms-context done_when claim-chain (§MINOR)"
   author: "Dr. QUAN"
   created: "2026-04-01"
-  version: "1.22.2"
+  version: "1.23.0"
 
   goal: |
     Mission Spec을 core library와 Claude Code skill bundle로 구현한다.
@@ -32,6 +32,7 @@ mission:
     - "cross_platform_verifies"
     - "architecture_doc_freshness"
     - "Living Asset Registry가 scaffolded 상태를 넘어 실사용 evidence 유지 (timeline + related_commits 커버리지 ≥ 50% + MDR + 스냅샷)"
+    - "ms-context API가 done_when 각 criterion을 eval binding과 recent commit 증거에 묶은 claim-chain markdown으로 합성"
 
   # Self-dogfooding: bind every done_when[i] to an explicit validator (v1.21.0 IMP-10).
   # v1.21.7: 0-4 promoted from file-exists → eval-ref (functional contract via
@@ -49,6 +50,7 @@ mission:
     - { index: 8, kind: eval-ref, value: "cross_platform_verifies" }
     - { index: 9, kind: eval-ref, value: "architecture_doc_freshness" }
     - { index: 10, kind: eval-ref, value: "dogfooding_active" }
+    - { index: 11, kind: eval-ref, value: "ms_context_chain_functional" }
 
   # approvals[] 블록은 v1.21.11에서 제거됐다 (권장 작업 5).
   # v1.0.0 시점 4 gates(schema_design / first_command / cross_platform / release)는
@@ -104,6 +106,10 @@ mission:
       type: "automated"
       command: "node scripts/verify-dogfooding.js"
       pass_criteria: "Mission Spec 자체가 자신의 도구를 실제 사용 중임을 증명: mission-history.yaml timeline ≥ 1 entry + related_commits 커버리지 ≥ 50% (persistence != summarized 기준) + .mission/decisions/ ≥ 1 MDR + .mission/snapshots/ ≥ 1 snapshot"
+    - name: "ms_context_chain_functional"
+      type: "automated"
+      command: "npm test -- tests/commands/context.test.ts"
+      pass_criteria: "ms-context API가 done_when 각 항목을 eval binding과 recent 3 commits (cap +N more)에 묶은 chain 형태로 출력하고, drift는 **(unbound)** / **(no commits in history)**로 명시함"
 
   budget_hint:
     max_tokens_per_session: 500000
@@ -152,5 +158,5 @@ mission:
   lineage:
     initial_version: "1.0.0"
     initial_date: "2026-04-02"
-    total_revisions: 65
+    total_revisions: 66
     history: "mission-history.yaml"

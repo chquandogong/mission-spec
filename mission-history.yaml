@@ -42,9 +42,11 @@ timeline:
         - "tests/commands/context.test.ts: add unbound criterion drift marker test (Task 2 of plan)"
         - "tests/commands/context.test.ts: add no-commits-in-history drift marker tests (Task 3 of plan)"
         - "tests/commands/context.test.ts: add cap (+N more), semver-numeric sort, and 5 edge case tests (Tasks 4-6 bundled)"
+        - "mission.yaml: title + version 1.22.2 → 1.23.0; added done_when[11] + done_when_refs[11] + evals item ms_context_chain_functional; lineage.total_revisions 65 → 66 (Tasks 7-8 bundled)"
       removed: []
     done_when_delta:
-      added: []
+      added:
+        - "ms-context API가 done_when 각 criterion을 eval binding과 recent commit 증거에 묶은 claim-chain markdown으로 합성"
       modified: []
       removed: []
     impact_scope:
@@ -56,7 +58,7 @@ timeline:
       runtime: true
     breaking: false
     risk: "low — additive output change; existing section structure preserved"
-    related_commits: ["3735216", "dca2545", "39d7355", "a9e4cc8"]
+    related_commits: ["3735216", "dca2545", "39d7355", "a9e4cc8", "94990ce"]
 
   - change_id: "MSC-2026-04-29-003"
     semantic_version: "1.22.2"

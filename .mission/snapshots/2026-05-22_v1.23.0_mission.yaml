@@ -1,0 +1,162 @@
+# Mission Spec: Mission Spec 구현 자체를 위한 작업 계약
+# 이 파일이 Mission Spec의 첫 번째 실증(dogfooding)입니다.
+
+mission:
+  title: "Mission Spec v1.23.0 — ms-context done_when claim-chain (§MINOR)"
+  author: "Dr. QUAN"
+  created: "2026-04-01"
+  version: "1.23.0"
+
+  goal: |
+    Mission Spec을 core library와 Claude Code skill bundle로 구현한다.
+    핵심 파이프라인: 자연어 → mission draft 자동 생성 → eval scaffold → run report.
+    누구나(사람/AI) 쉽게 설치하여 사용할 수 있는 portable한 task contract 도구로 유지한다.
+
+  constraints:
+    - "Mission Spec은 orchestration framework가 아니다 — task contract layer만 구현"
+    - "execution_hints는 suggestion이지 directive가 아니다 — 런타임이 무시 가능해야 함"
+    - "기존 워크플로(GitHub Issue, PR, CI/CD)에 녹아들어야 한다 — 별도 UI/SaaS 금지"
+    - "외부 dependency 최소화 — Node.js 표준 라이브러리 + JSON Schema validator(ajv) + YAML parser(yaml)만 허용"
+    - "코드 생성 시 반드시 테스트를 먼저 작성 (TDD)"
+    - "한 번에 하나의 기능만 구현 — scope creep 방지"
+
+  done_when:
+    - "ms-init API가 자연어 goal에서 schema-valid mission.yaml draft를 반환"
+    - "ms-eval API가 done_when 기준별 pass/fail을 계산"
+    - "ms-status API가 진행 요약과 drift 경고를 markdown으로 반환"
+    - "ms-report API가 평가 결과 markdown 리포트를 생성"
+    - "plugin manifest가 plugin-validator 전체 체크 통과"
+    - "README가 npm install primary 설치 가이드 + 4 skill API 사용 예시 제공"
+    - "schema_validation_passes"
+    - "command_test"
+    - "cross_platform_verifies"
+    - "architecture_doc_freshness"
+    - "Living Asset Registry가 scaffolded 상태를 넘어 실사용 evidence 유지 (timeline + related_commits 커버리지 ≥ 50% + MDR + 스냅샷)"
+    - "ms-context API가 done_when 각 criterion을 eval binding과 recent commit 증거에 묶은 claim-chain markdown으로 합성"
+
+  # Self-dogfooding: bind every done_when[i] to an explicit validator (v1.21.0 IMP-10).
+  # v1.21.7: 0-4 promoted from file-exists → eval-ref (functional contract via
+  # skill-specific test file subsets). 5 stays file-exists pending 권장 작업 4
+  # (README surface redesign). 6-9 unchanged (already functional).
+  done_when_refs:
+    - { index: 0, kind: eval-ref, value: "ms_init_functional" }
+    - { index: 1, kind: eval-ref, value: "ms_eval_functional" }
+    - { index: 2, kind: eval-ref, value: "ms_status_functional" }
+    - { index: 3, kind: eval-ref, value: "ms_report_functional" }
+    - { index: 4, kind: eval-ref, value: "plugin_manifest_valid" }
+    - { index: 5, kind: eval-ref, value: "readme_install_guide_valid" }
+    - { index: 6, kind: eval-ref, value: "schema_validation_passes" }
+    - { index: 7, kind: eval-ref, value: "command_test" }
+    - { index: 8, kind: eval-ref, value: "cross_platform_verifies" }
+    - { index: 9, kind: eval-ref, value: "architecture_doc_freshness" }
+    - { index: 10, kind: eval-ref, value: "dogfooding_active" }
+    - { index: 11, kind: eval-ref, value: "ms_context_chain_functional" }
+
+  # approvals[] 블록은 v1.21.11에서 제거됐다 (권장 작업 5).
+  # v1.0.0 시점 4 gates(schema_design / first_command / cross_platform / release)는
+  # 전부 pre-v1.0.0 릴리스 맥락이고 통과 상태로 종결됐으며, 현재 운영되는 3-vendor
+  # adversarial review 루프(Rev.N)는 mission-spec schema의 `approvals[]` semantic
+  # ("mission 완료 전 승인받아야 할 gate")에 맞지 않는 외부 워크플로다.
+  # 원본 approvals[]는 .mission/snapshots/2026-04-02_v1.0.0_mission.yaml에 보존됨.
+
+  evals:
+    - name: "schema_validation_passes"
+      type: "automated"
+      command: "node scripts/validate-schema.js"
+      pass_criteria: "모든 예제 mission.yaml이 schema 통과"
+    - name: "command_test"
+      type: "automated"
+      command: "npm test"
+      pass_criteria: "모든 unit test 통과"
+    - name: "dogfood_test"
+      type: "manual"
+      description: "이 mission.yaml 자체로 evaluateMission('.') 실행하여 done_when 충족 확인"
+    - name: "cross_platform_verifies"
+      type: "automated"
+      command: "node scripts/convert-platforms.js --verify"
+      pass_criteria: "Cursor, Codex, OpenCode 포맷 변환 성공"
+    - name: "architecture_doc_freshness"
+      type: "llm-eval"
+      pass_criteria: "design_refs.architecture가 가리키는 문서의 디렉토리 구조, 스키마 설명, 모듈 구성이 현재 소스코드와 일치"
+    - name: "ms_init_functional"
+      type: "automated"
+      command: "npm test -- tests/commands/init.test.ts"
+      pass_criteria: "ms-init API가 자연어 goal로부터 schema-valid mission.yaml draft를 반환하는 모든 단위 테스트 통과"
+    - name: "ms_eval_functional"
+      type: "automated"
+      command: "npm test -- tests/commands/eval.test.ts"
+      pass_criteria: "ms-eval API의 done_when 평가, ref 바인딩, shared-scope, inference fallback 전 시나리오 통과"
+    - name: "ms_status_functional"
+      type: "automated"
+      command: "npm test -- tests/commands/status.test.ts"
+      pass_criteria: "ms-status API의 markdown 렌더링, drift/scaffolding/refs-coverage 경고 전 시나리오 통과"
+    - name: "ms_report_functional"
+      type: "automated"
+      command: "npm test -- tests/commands/report.test.ts"
+      pass_criteria: "ms-report API의 markdown 리포트 구조, summary, 타임스탬프, 카테고리 분류 전 시나리오 통과"
+    - name: "plugin_manifest_valid"
+      type: "automated"
+      command: "npm test -- tests/core/plugin-validator.test.ts"
+      pass_criteria: "plugin-validator가 .claude-plugin/plugin.json의 manifest shape, skill 구조, lockfile drift를 전수 통과"
+    - name: "readme_install_guide_valid"
+      type: "automated"
+      command: "node scripts/verify-readme.js"
+      pass_criteria: "README.md에 5-Minute Installation Guide + npm install mission-spec + npx CLI + sigstore provenance 언급 + Claude Code plugin 경로 + Usage 섹션 + 4 skill(ms-init/eval/status/report) 이름 모두 포함"
+    - name: "dogfooding_active"
+      type: "automated"
+      command: "node scripts/verify-dogfooding.js"
+      pass_criteria: "Mission Spec 자체가 자신의 도구를 실제 사용 중임을 증명: mission-history.yaml timeline ≥ 1 entry + related_commits 커버리지 ≥ 50% (persistence != summarized 기준) + .mission/decisions/ ≥ 1 MDR + .mission/snapshots/ ≥ 1 snapshot"
+    - name: "ms_context_chain_functional"
+      type: "automated"
+      command: "npm test -- tests/commands/context.test.ts"
+      pass_criteria: "ms-context API가 done_when 각 항목을 eval binding과 recent 3 commits (cap +N more)에 묶은 chain 형태로 출력하고, drift는 **(unbound)** / **(no commits in history)**로 명시함"
+
+  budget_hint:
+    max_tokens_per_session: 500000
+    max_parallel_agents: 3
+    estimated_sessions: 8
+    priority: "quality over speed"
+
+  execution_hints:
+    topology: "sequential-with-review"
+    suggested_approach: |
+      Phase 1: Schema + CLI skeleton (1 session)
+      Phase 2: ms-init skill + API (1 session)
+      Phase 3: ms-eval + ms-status skills + API (1 session)
+      Phase 4: ms-report skill + API (1 session)
+      Phase 5: Cross-platform conversion (1 session)
+      Phase 6: README + dogfooding (1 session)
+      Phase 7: Adversarial review + iteration (2 sessions)
+    note: "이 힌트는 제안이며 런타임이 무시할 수 있습니다"
+
+  skills_needed:
+    - "test-driven-development"
+    - "systematic-debugging"
+    - "writing-plans"
+
+  artifacts:
+    - "mission-spec.schema.json"
+    - "mission-history.schema.json"
+    - "package.json"
+    - "src/commands/*.ts"
+    - "src/core/*.ts"
+    - "src/schema/*.ts"
+    - "tests/**/*.test.ts"
+    - "README.md"
+    - ".claude-plugin/plugin.json"
+    - ".mission/architecture/*.yaml"
+    - ".mission/interfaces/*.yaml"
+    - ".mission/traceability/*.yaml"
+    - ".mission/reconstruction/*.md"
+    - ".mission/evidence/*.yaml"
+
+  design_refs:
+    architecture: "docs/internal/ARCHITECTURE.md"
+    api_surface: "src/index.ts"
+    type_definitions: "src/core/parser.ts"
+
+  lineage:
+    initial_version: "1.0.0"
+    initial_date: "2026-04-02"
+    total_revisions: 66
+    history: "mission-history.yaml"

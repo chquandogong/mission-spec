@@ -4,7 +4,7 @@
 
 ## 현재 상태
 
-- **Title:** Mission Spec v1.22.2 — GitHub Packages README default fix (§PATCH)
+- **Title:** Mission Spec v1.23.0 — ms-context done_when claim-chain (§MINOR)
 - **Phase:** adopter-facing distribution (opened at v1.21.5 per MDR-008 §V1.21.4 amendment; governed portability closed at v1.21.4)
 - **Author:** Dr. QUAN
 - **Created:** 2026-04-01
