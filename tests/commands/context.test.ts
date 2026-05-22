@@ -11,6 +11,51 @@ function writeMission(dir: string, mission: Record<string, unknown>) {
   writeFileSync(join(dir, "mission.yaml"), stringify({ mission }));
 }
 
+function writeHistory(
+  dir: string,
+  entries: Array<{
+    semantic_version: string;
+    date: string;
+    done_when_delta_added?: string[];
+    done_when_delta_modified?: string[];
+    related_commits?: string[];
+    decision?: string;
+  }>,
+) {
+  const timeline = entries.map((e, i) => ({
+    change_id: `MSC-TEST-${String(i).padStart(3, "0")}`,
+    semantic_version: e.semantic_version,
+    date: e.date,
+    author: "test",
+    change_type: "minor",
+    persistence: "permanent",
+    intent: "test entry",
+    changes: { added: [], modified: [], removed: [] },
+    done_when_delta: {
+      added: e.done_when_delta_added ?? [],
+      modified: e.done_when_delta_modified ?? [],
+      removed: [],
+    },
+    impact_scope: {},
+    breaking: false,
+    related_commits: e.related_commits ?? [],
+    decision: e.decision,
+  }));
+  writeFileSync(
+    join(dir, "mission-history.yaml"),
+    stringify({
+      meta: {
+        mission_id: "test",
+        mission_title: "test",
+        tracking_since: "2026-01-01",
+        total_revisions: entries.length,
+        latest_version: entries[0]?.semantic_version ?? "0.0.0",
+      },
+      timeline,
+    }),
+  );
+}
+
 beforeEach(() => {
   tempDir = mkdtempSync(join(tmpdir(), "ms-context-"));
 });
@@ -149,5 +194,50 @@ describe("generateContext", () => {
 
   it("throws when mission.yaml is missing", () => {
     expect(() => generateContext(tempDir)).toThrow();
+  });
+
+  describe("Done When claim-chain", () => {
+    it("renders criterion + eval binding + recent commits", () => {
+      writeMission(tempDir, {
+        title: "Chain Test",
+        goal: "test",
+        done_when: ["ms-init returns draft", "ms-eval computes pass/fail"],
+        done_when_refs: [
+          { index: 0, kind: "eval-ref", value: "ms_init_functional" },
+          { index: 1, kind: "eval-ref", value: "ms_eval_functional" },
+        ],
+        evals: [
+          {
+            name: "ms_init_functional",
+            type: "automated",
+            command: "x",
+            pass_criteria: "exit 0",
+          },
+          {
+            name: "ms_eval_functional",
+            type: "automated",
+            command: "y",
+            pass_criteria: "exit 0",
+          },
+        ],
+      });
+      writeHistory(tempDir, [
+        {
+          semantic_version: "1.0.0",
+          date: "2026-04-01",
+          done_when_delta_added: [
+            "ms-init returns draft",
+            "ms-eval computes pass/fail",
+          ],
+          related_commits: ["abc1234", "def5678"],
+        },
+      ]);
+      const result = generateContext(tempDir);
+      expect(result.markdown).toContain("- ms-init returns draft");
+      expect(result.markdown).toContain("  ↳ eval: ms_init_functional");
+      expect(result.markdown).toContain("  ↳ commits: abc1234, def5678");
+      expect(result.markdown).toContain("- ms-eval computes pass/fail");
+      expect(result.markdown).toContain("  ↳ eval: ms_eval_functional");
+    });
   });
 });

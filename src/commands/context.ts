@@ -2,11 +2,15 @@
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { parse } from "yaml";
-import { loadAndValidateMission } from "../core/parser.js";
+import {
+  loadAndValidateMission,
+  type MissionDocument,
+} from "../core/parser.js";
 import {
   loadHistory,
   getCurrentPhase,
   getLatestEntry,
+  type MissionHistory,
 } from "../core/history.js";
 
 export interface ContextResult {
@@ -37,9 +41,17 @@ export function generateContext(projectDir: string): ContextResult {
     lines.push("");
   }
 
+  // Load history once; shared by Done When chain and Evolution Summary below.
+  let history: MissionHistory | null = null;
+  try {
+    history = loadHistory(projectDir);
+  } catch {
+    history = null;
+  }
+
   lines.push("### Done When");
   lines.push("");
-  m.done_when.forEach((d) => lines.push(`- ${d}`));
+  renderDoneWhenChain(m, history).forEach((l) => lines.push(l));
   lines.push("");
   sections.push("mission");
 
@@ -54,44 +66,37 @@ export function generateContext(projectDir: string): ContextResult {
     sections.push("design_refs");
   }
 
-  // 3. History Summary
-  try {
-    const history = loadHistory(projectDir);
-    if (history) {
-      const phase = getCurrentPhase(history);
-      const latest = getLatestEntry(history);
+  // 3. History Summary (reuses history loaded above)
+  if (history) {
+    const phase = getCurrentPhase(history);
+    const latest = getLatestEntry(history);
 
-      lines.push("## Evolution Summary");
-      lines.push("");
-      if (phase) {
-        lines.push(`**Current Phase:** ${phase.name} — ${phase.theme}`);
-      }
-      lines.push(`**Total Revisions:** ${history.meta.total_revisions}`);
-      lines.push("");
-
-      if (history.evolution_summary?.phases) {
-        history.evolution_summary.phases.forEach((p) => {
-          lines.push(`- **${p.name}** (${p.versions.join(", ")}): ${p.theme}`);
-        });
-        lines.push("");
-      }
-
-      if (latest) {
-        lines.push("### Latest Change");
-        lines.push("");
-        lines.push(
-          `- **Version:** ${latest.semantic_version} (${latest.date})`,
-        );
-        lines.push(`- **Intent:** ${latest.intent}`);
-        if (latest.decision) {
-          lines.push(`- **Decision:** ${latest.decision}`);
-        }
-        lines.push("");
-      }
-      sections.push("history");
+    lines.push("## Evolution Summary");
+    lines.push("");
+    if (phase) {
+      lines.push(`**Current Phase:** ${phase.name} — ${phase.theme}`);
     }
-  } catch {
-    // History unavailable — skip silently
+    lines.push(`**Total Revisions:** ${history.meta.total_revisions}`);
+    lines.push("");
+
+    if (history.evolution_summary?.phases) {
+      history.evolution_summary.phases.forEach((p) => {
+        lines.push(`- **${p.name}** (${p.versions.join(", ")}): ${p.theme}`);
+      });
+      lines.push("");
+    }
+
+    if (latest) {
+      lines.push("### Latest Change");
+      lines.push("");
+      lines.push(`- **Version:** ${latest.semantic_version} (${latest.date})`);
+      lines.push(`- **Intent:** ${latest.intent}`);
+      if (latest.decision) {
+        lines.push(`- **Decision:** ${latest.decision}`);
+      }
+      lines.push("");
+    }
+    sections.push("history");
   }
 
   // 4. MDR Summaries
@@ -193,4 +198,70 @@ export function generateContext(projectDir: string): ContextResult {
     markdown: lines.join("\n"),
     sections,
   };
+}
+
+function compareSemverDesc(a: string, b: string): number {
+  const pa = a.split(".").map((s) => parseInt(s, 10) || 0);
+  const pb = b.split(".").map((s) => parseInt(s, 10) || 0);
+  for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+    const da = pa[i] ?? 0;
+    const db = pb[i] ?? 0;
+    if (da !== db) return db - da;
+  }
+  return 0;
+}
+
+function renderDoneWhenChain(
+  mission: MissionDocument["mission"],
+  history: MissionHistory | null,
+): string[] {
+  const out: string[] = [];
+  const refs = mission.done_when_refs ?? [];
+  const timeline = history?.timeline ?? [];
+
+  mission.done_when.forEach((criterion, i) => {
+    const ref = refs.find((r) => r.index === i);
+    const evalLine =
+      ref && ref.kind === "eval-ref" ? ref.value : "**(unbound)**";
+
+    const trimmedCriterion = criterion.trim();
+    const matched = timeline.filter((e) => {
+      const added = (e.done_when_delta?.added ?? []).map((s) => s.trim());
+      const modified = (e.done_when_delta?.modified ?? []).map((s) => s.trim());
+      return (
+        added.includes(trimmedCriterion) || modified.includes(trimmedCriterion)
+      );
+    });
+    const sorted = matched.slice().sort((a, b) => {
+      const sv = compareSemverDesc(a.semantic_version, b.semantic_version);
+      if (sv !== 0) return sv;
+      return (b.date ?? "").localeCompare(a.date ?? "");
+    });
+
+    const collected: string[] = [];
+    let totalAvailable = 0;
+    for (const entry of sorted) {
+      const shas = entry.related_commits ?? [];
+      totalAvailable += shas.length;
+      for (const sha of shas) {
+        if (collected.length < 3) collected.push(sha);
+      }
+    }
+    const moreCount = totalAvailable - collected.length;
+
+    let commitsLine: string;
+    if (collected.length === 0) {
+      commitsLine = "**(no commits in history)**";
+    } else if (moreCount > 0) {
+      commitsLine = `${collected.join(", ")} +${moreCount} more`;
+    } else {
+      commitsLine = collected.join(", ");
+    }
+
+    out.push(`- ${criterion}`);
+    out.push(`  ↳ eval: ${evalLine}`);
+    out.push(`  ↳ commits: ${commitsLine}`);
+  });
+
+  return out;
 }

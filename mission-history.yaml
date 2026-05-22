@@ -4,15 +4,57 @@
 
 meta:
   mission_id: "mission-spec"
-  mission_title: "Mission Spec v1.22.2 — GitHub Packages README default fix (§PATCH)"
+  mission_title: "Mission Spec v1.23.0 — ms-context done_when claim-chain (§MINOR)"
   tracking_since: "2026-04-02"
   tracking_mode: "semantic-version + commit-backed"
-  total_revisions: 65
-  latest_version: "1.22.2"
+  total_revisions: 66
+  latest_version: "1.23.0"
 
 # ─── 변경 이력 (최신 → 과거 순) ───
 
 timeline:
+  - change_id: "MSC-2026-05-22-001"
+    semantic_version: "1.23.0"
+    change_sequence: 70
+    date: "2026-05-22"
+    author: "Claude Sonnet 4.6"
+    contributors: ["Claude Sonnet 4.6"]
+    change_type: "minor"
+    motivation_type: "feature"
+    persistence: "permanent"
+    intent: "Add renderDoneWhenChain to ms-context so each done_when criterion renders with its eval binding and recent commits from history."
+    decision: |
+      Implemented renderDoneWhenChain helper that joins each done_when criterion
+      to its eval binding (via done_when_refs) and the most recent 3
+      related_commits from mission-history timeline entries that mention the
+      criterion in done_when_delta.added or done_when_delta.modified.
+
+      Refactored history loading to the top of generateContext so both Done When
+      chain and Evolution Summary share one MissionHistory load.
+
+      SemVer: §MINOR because this adds new rendered output to the context
+      prompt without removing existing sections or changing existing formats.
+    changes:
+      added: []
+      modified:
+        - "src/commands/context.ts: add renderDoneWhenChain + compareSemverDesc helpers; refactor history load to top of generateContext"
+        - "tests/commands/context.test.ts: add writeHistory helper + Done When claim-chain happy-path test"
+      removed: []
+    done_when_delta:
+      added: []
+      modified: []
+      removed: []
+    impact_scope:
+      schema: false
+      skills: false
+      api: false
+      tests: true
+      docs: false
+      runtime: true
+    breaking: false
+    risk: "low — additive output change; existing section structure preserved"
+    related_commits: []
+
   - change_id: "MSC-2026-04-29-003"
     semantic_version: "1.22.2"
     change_sequence: 69
@@ -66,7 +108,7 @@ timeline:
       runtime: false
     breaking: false
     risk: "low — docs/package-mirror only. Local README verifier, schema validation, metadata check, plugin verify, registry checks, tests, and package dry-run remain green."
-    related_commits: ["a077f6f"]
+    related_commits: ["a077f6f", "126b0a7"]
     related_decisions: ["MDR-006", "MDR-007"]
     snapshot_after: ".mission/snapshots/2026-04-29_v1.22.2_mission.yaml"
     follow_up:
