@@ -37,3 +37,1084 @@
 2026-05-22T16:20:22+09:00 ls /home/chquan/projects/mission-spec/docs/superpowers/ 2>/dev/null && echo "---specs---" && ls /home/chquan/projects/mission-spec/docs/superpowers/specs/ 2>/dev/null
 2026-05-22T16:20:37+09:00 grep -E "^##|MAJOR|MINOR|PATCH|done_when|surface" /home/chquan/projects/mission-spec/.mission/decisions/MDR-006-semver-policy-for-meta-tooling-and-scripts-only-changes.md 2>/dev/null | head -40
 2026-05-22T16:30:03+09:00 grep -E "tracking_since|latest_version|total_revisions" /home/chquan/projects/mission-spec/mission-history.yaml | head -5 && echo "---first entry---" && sed -n '1,30p' /home/chquan/projects/mission-spec/mission-history.yaml
+2026-05-22T16:42:23+09:00 grep -n "^export" /home/chquan/projects/mission-spec/src/core/history.ts | head -30
+2026-05-22T16:42:23+09:00 grep -n "^export" /home/chquan/projects/mission-spec/src/core/parser.ts | head -20
+2026-05-22T16:42:32+09:00 grep -n "validateHistory\|normalizeHistoryData" /home/chquan/projects/mission-spec/src/schema/validator.ts | head -20
+2026-05-22T16:42:35+09:00 grep -n "required\|change_type\|persistence\|impact_scope" /home/chquan/projects/mission-spec/src/schema/history-schema.ts 2>/dev/null | head -30 || grep -rn "history.*schema\|historySchema" /home/chquan/projects/mission-spec/src/schema/ | head -10
+2026-05-22T16:42:37+09:00 ls /home/chquan/projects/mission-spec/src/schema/
+2026-05-22T16:42:40+09:00 grep -n "required" /home/chquan/projects/mission-spec/src/schema/mission-history.schema.json | head -30
+2026-05-22T16:42:47+09:00 grep -n "done_when_refs\|evals" /home/chquan/projects/mission-spec/src/schema/mission.schema.json | head -20
+2026-05-22T16:43:18+09:00 npm test -- tests/commands/context.test.ts -t "renders criterion + eval binding" 2>&1 | tail -30
+2026-05-22T16:43:22+09:00 npm test -- tests/commands/context.test.ts -t "Done When claim-chain" 2>&1 | tail -30
+2026-05-22T16:43:27+09:00 grep -A 30 '"evals"' /home/chquan/projects/mission-spec/src/schema/mission.schema.json | head -50
+2026-05-22T16:43:30+09:00 grep -A 30 '"Eval"' /home/chquan/projects/mission-spec/src/schema/mission.schema.json | head -50
+2026-05-22T16:43:32+09:00 grep -A 60 '"Eval"' /home/chquan/projects/mission-spec/src/schema/mission.schema.json | grep -A 20 '"allOf"'
+2026-05-22T16:43:44+09:00 npm test -- tests/commands/context.test.ts -t "Done When claim-chain" 2>&1 | tail -30
+2026-05-22T16:44:38+09:00 npm test -- tests/commands/context.test.ts -t "Done When claim-chain" 2>&1 | tail -20
+2026-05-22T16:44:43+09:00 npm test -- tests/commands/context.test.ts 2>&1 | tail -20
+2026-05-22T16:44:48+09:00 grep -n 'sections.push("mission")' /home/chquan/projects/mission-spec/src/commands/context.ts
+2026-05-22T16:44:52+09:00 grep -n 'out.push' /home/chquan/projects/mission-spec/src/commands/context.ts
+2026-05-22T16:44:56+09:00 git diff --name-only 2>&1
+2026-05-22T16:45:03+09:00 git add src/commands/context.ts tests/commands/context.test.ts && git commit -m "$(cat <<'EOF'
+feat: ms-context done_when claim-chain — happy path (§MINOR)
+
+Add renderDoneWhenChain helper that joins each done_when criterion to its
+eval binding and most recent 3 related_commits from mission-history. Refactor
+history load to the top of generateContext so both Done When chain and
+Evolution Summary share one HistoryDoc.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>
+EOF
+)"
+2026-05-22T16:45:10+09:00 ls /home/chquan/projects/mission-spec/mission-history.yaml 2>/dev/null && head -20 /home/chquan/projects/mission-spec/mission-history.yaml
+2026-05-22T16:45:13+09:00 head -50 /home/chquan/projects/mission-spec/mission-history.yaml | grep -A 30 "timeline:"
+2026-05-22T16:45:21+09:00 find /home/chquan/projects/mission-spec -name "*.sh" -path "*hook*" -o -name "pre-commit" 2>/dev/null | head -10
+2026-05-22T16:45:25+09:00 grep -n "Relevant commit\|impactful staged\|mission-history" /home/chquan/projects/mission-spec/.githooks/pre-commit | head -20
+2026-05-22T16:45:28+09:00 grep -rn "Relevant commit\|impactful staged" /home/chquan/projects/mission-spec/.githooks/ /home/chquan/projects/mission-spec/scripts/ 2>/dev/null | head -10
+2026-05-22T16:45:35+09:00 git log --oneline 126b0a7 -1 2>/dev/null && git show 126b0a7 --stat 2>/dev/null | head -10
+2026-05-22T16:45:40+09:00 git log --oneline -5 2>/dev/null
+2026-05-22T16:45:43+09:00 grep "754b5c9\|126b0a7" /home/chquan/projects/mission-spec/mission-history.yaml
+2026-05-22T16:45:46+09:00 git show 754b5c9 --stat 2>/dev/null | head -15
+2026-05-22T16:45:51+09:00 grep -n "isImpactful\|command-log\|\.claude" /home/chquan/projects/mission-spec/scripts/validate-history-commits.js | head -20
+2026-05-22T16:46:51+09:00 git show -s --format="%ct %ci %h %s" a077f6f 126b0a7 2>/dev/null
+2026-05-22T16:46:55+09:00 npm test -- tests/commands/context.test.ts 2>&1 | tail -10
+2026-05-22T16:47:00+09:00 git add src/commands/context.ts tests/commands/context.test.ts mission-history.yaml && git commit -m "$(cat <<'EOF'
+feat: ms-context done_when claim-chain — happy path (§MINOR)
+
+Add renderDoneWhenChain helper that joins each done_when criterion to its
+eval binding and most recent 3 related_commits from mission-history. Refactor
+history load to the top of generateContext so both Done When chain and
+Evolution Summary share one HistoryDoc.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>
+EOF
+)"
+2026-05-22T16:47:05+09:00 git log --oneline -3 && echo "---" && npm test -- tests/commands/context.test.ts 2>&1 | tail -8
+2026-05-22T16:47:50+09:00 git log --oneline -3 && echo "---commit detail---" && git show --stat 3735216 2>&1 | head -30
+2026-05-22T16:48:28+09:00 git show 3735216 --stat
+2026-05-22T16:48:28+09:00 git log --oneline -5
+2026-05-22T16:48:31+09:00 git show 3735216 -- src/commands/context.ts
+2026-05-22T16:48:32+09:00 git show 3735216 -- tests/commands/context.test.ts
+2026-05-22T16:48:35+09:00 git show 3735216 -- mission-history.yaml
+2026-05-22T16:48:35+09:00 git show 3735216 -- CHANGELOG.md
+2026-05-22T16:48:38+09:00 cat /home/chquan/projects/mission-spec/.git/hooks/pre-commit 2>/dev/null | head -100
+2026-05-22T16:48:39+09:00 ls /home/chquan/projects/mission-spec/.git/hooks/
+2026-05-22T16:48:42+09:00 ls /home/chquan/projects/mission-spec/templates/ 2>/dev/null
+2026-05-22T16:48:43+09:00 find /home/chquan/projects/mission-spec -name "pre-commit" -not -path "*/\.git/hooks/pre-commit.sample" 2>/dev/null
+2026-05-22T16:48:49+09:00 cat /home/chquan/projects/mission-spec/pre-commit 2>/dev/null
+2026-05-22T16:48:50+09:00 ls /home/chquan/projects/mission-spec/ | head -30
+2026-05-22T16:48:52+09:00 git config core.hooksPath 2>/dev/null || echo "No custom hooksPath set"
+2026-05-22T16:48:53+09:00 cat /home/chquan/projects/mission-spec/package.json | grep -A 5 '"scripts"'
+2026-05-22T16:49:04+09:00 git show 3735216 -- src/commands/context.ts | grep -n "sections.push" 
+2026-05-22T16:49:04+09:00 git show 3735216:src/commands/context.ts | grep -n "sections.push"
+2026-05-22T16:49:07+09:00 git show 3735216:src/commands/context.ts | grep -n "sections.push(\"mission\")"
+2026-05-22T16:49:08+09:00 git show 3735216:tests/commands/context.test.ts | grep -n "evals" | head -20
+2026-05-22T16:49:11+09:00 git show 3735216:tests/commands/context.test.ts | sed -n '205,235p'
+2026-05-22T16:49:12+09:00 # Check the plan's spec for evals in the test fixture (no pass_criteria in plan)
+grep -n "pass_criteria" /home/chquan/projects/mission-spec/docs/superpowers/plans/2026-05-22-ms-context-claim-chain.md | head -10
+2026-05-22T16:49:15+09:00 # Plan spec for Task 1 evals fixture — check what it originally specified
+sed -n '98,108p' /home/chquan/projects/mission-spec/docs/superpowers/plans/2026-05-22-ms-context-claim-chain.md
+2026-05-22T16:49:19+09:00 # Verify tests actually pass
+npm test -- tests/commands/context.test.ts 2>&1 | tail -30
+2026-05-22T16:49:24+09:00 # Verify the renderDoneWhenChain signature matches exactly what the spec required
+git show 3735216:src/commands/context.ts | grep -n "renderDoneWhenChain\|compareSemverDesc\|MissionDocument\[" | head -20
+2026-05-22T16:49:25+09:00 # Check the commit message format precisely
+git show 3735216 --format="%s%n%n%b" --no-patch
+2026-05-22T16:49:28+09:00 # Check the mission-history.yaml backfill of 126b0a7 - was that commit actually in the prior entry's scope?
+git show 126b0a7 --format="%s" --no-patch
+2026-05-22T16:49:29+09:00 # Check the Task 8 spec for what author/contributors should be
+sed -n '716,720p' /home/chquan/projects/mission-spec/docs/superpowers/plans/2026-05-22-ms-context-claim-chain.md
+2026-05-22T16:49:33+09:00 # Check actual MSC-2026-05-22-001 author/contributors vs spec
+grep -A 5 "MSC-2026-05-22-001" /home/chquan/projects/mission-spec/mission-history.yaml
+2026-05-22T16:49:36+09:00 # Check MSC-2026-05-22-001 full entry - changes.added vs spec
+grep -A 30 "MSC-2026-05-22-001" /home/chquan/projects/mission-spec/mission-history.yaml | head -40
+2026-05-22T16:51:19+09:00 git diff 754b5c9..3735216 -- src/commands/context.ts tests/commands/context.test.ts
+2026-05-22T16:51:35+09:00 git diff 754b5c9..3735216 --name-only
+2026-05-22T16:51:36+09:00 git show 3735216 --stat
+2026-05-22T16:51:38+09:00 grep -n "^export" /home/chquan/projects/mission-spec/src/commands/context.ts
+2026-05-22T16:51:53+09:00 node -e "
+// Test compareSemverDesc edge cases
+function compareSemverDesc(a, b) {
+  const pa = a.split('.').map((s) => parseInt(s, 10) || 0);
+  const pb = b.split('.').map((s) => parseInt(s, 10) || 0);
+  for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+    const da = pa[i] ?? 0;
+    const db = pb[i] ?? 0;
+    if (da !== db) return db - da;
+  }
+  return 0;
+}
+
+// 1. '1.0' vs '1.0.0' — should be 0 (equal)
+console.log('1.0 vs 1.0.0:', compareSemverDesc('1.0', '1.0.0'), '(expected 0)');
+
+// 2. Non-numeric segment 'alpha' -> parseInt returns NaN, || 0 makes it 0
+//    But NaN || 0 is 0 whereas isNaN(NaN) is true
+console.log('parseInt alpha:', parseInt('alpha', 10), '||0 =>', parseInt('alpha', 10) || 0);
+console.log('1.0.alpha vs 1.0.0:', compareSemverDesc('1.0.alpha', '1.0.0'), '(expected 0 - alpha=0)');
+console.log('1.1.alpha vs 1.0.0:', compareSemverDesc('1.1.alpha', '1.0.0'), '(desc, so negative = a wins)');
+
+// 3. '1.0.0' vs '1.0' — should be 0
+console.log('1.0.0 vs 1.0:', compareSemverDesc('1.0.0', '1.0'), '(expected 0)');
+
+// 4. desc: larger version should come first
+console.log('2.0.0 vs 1.9.9:', compareSemverDesc('2.0.0', '1.9.9'), '(expected negative = 2.0.0 first in sort)');
+
+// 5. The critical: parseInt('0alpha') - JS parseInt stops at non-digit but starts with 0
+console.log('parseInt 0alpha:', parseInt('0alpha', 10), '=> 0');
+
+// 6. moreCount with cap
+// Simulate: 2 entries each with 2 related_commits; cap=3
+const entries = [
+  { related_commits: ['a', 'b'] },
+  { related_commits: ['c', 'd'] },
+];
+const collected = [];
+let totalAvailable = 0;
+for (const entry of entries) {
+  const shas = entry.related_commits ?? [];
+  totalAvailable += shas.length;
+  for (const sha of shas) {
+    if (collected.length < 3) collected.push(sha);
+  }
+}
+const moreCount = totalAvailable - collected.length;
+console.log('4 commits total, cap 3: collected=', collected, 'totalAvailable=', totalAvailable, 'moreCount=', moreCount, '(expected 1)');
+"
+2026-05-22T16:52:09+09:00 node -e "
+// Test the OR-fallback vs isNaN for 'NaN' itself as a segment
+// The issue: parseInt('NaN') returns NaN. NaN || 0 => 0. But parseInt('0') is 0, and 0 || 0 is 0 too.
+// But what about parseInt('0', 10) || 0: 0 is falsy, so 0||0 = 0 — fine.
+// What about version '1.0' vs '1.0.0' with ?? pattern?
+// The real issue: '1.0' split gives ['1','0'], pa has length 2, so pa[2] is undefined, ?? 0 => 0. Correct.
+// Check the parseInt||0 pattern for '0':
+console.log('0 || 0:', parseInt('0', 10) || 0, '(expected: 0, this is correct via ||)');
+console.log('NaN || 0:', NaN || 0, '(expected 0)');
+// Is there any edge case where || gives wrong result vs ??:
+// If segment is '0', parseInt('0') = 0, 0||0 = 0. Fine.
+// Pre-release tags like '1.0.0-alpha' -- split('.') gives ['1','0','0-alpha']
+// parseInt('0-alpha', 10) = 0 (stops at '-'). Fine.
+console.log('0-alpha segment:', parseInt('0-alpha', 10) || 0, '(expected 0)');
+// So only real gotcha is: parseInt('0', 10) = 0, 0 || 0 = 0. That's always correct.
+// This is safe.
+console.log('Test localeCompare direction (desc): b.date.localeCompare(a.date)');
+console.log('2026-04-10 vs 2026-03-01:', '2026-04-10'.localeCompare('2026-03-01'), '(positive = b=2026-03-01 is before a=2026-04-10)');
+// For desc sort we want newer dates first, so b.localeCompare(a) where b is the 'later' entry:
+// If a='2026-04-10' and b='2026-03-01': b.localeCompare(a) = negative => a comes first = newer first = correct.
+// The code uses (b.date ?? '').localeCompare(a.date ?? '') — so b is second arg in sort, a is first.
+// sort comparator (a,b): positive => b before a, negative => a before b
+// b.localeCompare(a) for dates where b='2026-04-10' (newer) and a='2026-03-01': positive => b comes first = CORRECT desc
+// b.localeCompare(a) for dates where b='2026-03-01' (older) and a='2026-04-10': negative => a comes first = CORRECT desc
+console.log('Verify: (b=newer).localeCompare(a=older):', '2026-04-10'.localeCompare('2026-03-01'), '(positive = b=newer first = correct desc)');
+"
+2026-05-22T16:52:16+09:00 node -e "
+// Clarify the localeCompare tiebreaker in context
+// sort((a, b) => ...) where a and b are HistoryEntry objects
+// The tiebreaker line is: (b.date ?? '').localeCompare(a.date ?? '')
+// In JS sort: positive means b comes before a.
+// If b.date='2026-04-10' (newer) and a.date='2026-03-01' (older):
+//   b.date.localeCompare(a.date) = positive => b comes before a => newer first = desc = CORRECT
+// If b.date='2026-03-01' (older) and a.date='2026-04-10' (newer):
+//   b.date.localeCompare(a.date) = negative => a comes before b => newer first = desc = CORRECT
+console.log('localeCompare direction is CORRECT for descending date sort');
+
+// One edge: empty date '' vs '2026-04-01': 
+// ('').localeCompare('2026-04-01') = negative => a (with date) comes first
+// That's debatable but benign for entries missing dates
+console.log('empty vs dated:', ''.localeCompare('2026-04-01'));
+"
+2026-05-22T16:52:25+09:00 node -e "
+// Verify the moreCount logic: does it correctly account for commits that couldn't fit?
+// Bug candidate: if an entry has 5 related_commits, we add all 5 to totalAvailable
+// but only collect up to 3. The later entries also fully add to totalAvailable.
+// Scenario: entry1 has [a,b,c,d,e] — after loop: collected=[a,b,c], totalAvailable=5, moreCount=2 ✓
+// Scenario: entry1 has [a,b], entry2 has [c,d,e] — collected=[a,b,c], totalAvailable=7, moreCount=4 ✓
+const entries1 = [{ related_commits: ['a','b','c','d','e'] }];
+let c1 = [], t1 = 0;
+for (const e of entries1) { for (const s of e.related_commits) { t1++; if (c1.length<3) c1.push(s); } }
+console.log('5 commits 1 entry: collected=', c1, 'total=', t1, 'more=', t1-c1.length);
+
+const entries2 = [{ related_commits: ['a','b'] }, { related_commits: ['c','d','e'] }];
+let c2 = [], t2 = 0;
+for (const e of entries2) { const s = e.related_commits ?? []; t2 += s.length; for (const x of s) { if (c2.length<3) c2.push(x); } }
+console.log('2+3 commits 2 entries: collected=', c2, 'total=', t2, 'more=', t2-c2.length);
+// NOTE: the implementation does NOT accumulate shas one by one in totalAvailable;
+// it does shas.length, which is correct (counts all in entry before collecting per-sha)
+"
+2026-05-22T16:52:36+09:00 node -e "
+// One subtle point: the cap logic iterates shas *within* an entry inside the outer loop over entries.
+// Let's trace the actual code more carefully:
+// for (const entry of sorted) {
+//   const shas = entry.related_commits ?? [];
+//   totalAvailable += shas.length;         // <-- adds ALL shas from this entry
+//   for (const sha of shas) {
+//     if (collected.length < 3) collected.push(sha);
+//   }
+// }
+// This means: if entry1 has 2 shas, entry2 has 3 shas:
+// After entry1: totalAvailable=2, collected=[a,b]
+// After entry2: totalAvailable=5, collected=[a,b,c] (only 1 from entry2 fits)
+// moreCount = 5 - 3 = 2. Correct.
+// What if entry1 has 4 shas? totalAvailable=4, collected=[a,b,c] (cap hit at 3)
+// moreCount = 4-3 = 1. Correct.
+// There is NO double-counting bug.
+console.log('Cap logic is correct — no bugs found');
+
+// Final check: does the test assert the commits line for criterion 2?
+// The test only checks:
+//   expect(result.markdown).toContain('  ↳ eval: ms_eval_functional');
+// It does NOT assert commits for criterion 2. Is this a gap?
+// Both criteria share the same single history entry (with commits abc1234, def5678)
+// Because done_when_delta_added lists BOTH criteria. So criterion 2 also gets abc1234, def5678.
+// The test doesn't assert this, which is a minor test coverage gap.
+console.log('Test missing: commits assertion for criterion 2');
+"
+2026-05-22T16:52:39+09:00 grep -n "done_when_delta" /home/chquan/projects/mission-spec/src/commands/context.ts
+2026-05-22T16:52:41+09:00 grep -n "done_when_delta" /home/chquan/projects/mission-spec/src/core/history.ts
+2026-05-22T16:52:46+09:00 grep -n "done_when_delta\|normalizeHistoryData" /home/chquan/projects/mission-spec/src/schema/validator.ts 2>/dev/null | head -40
+2026-05-22T16:52:49+09:00 grep -n -A 20 "function normalizeDeltaBlock\|normalizeDeltaBlock" /home/chquan/projects/mission-spec/src/schema/validator.ts | head -40
+2026-05-22T16:52:54+09:00 grep -n "historyPath\|mission-history" /home/chquan/projects/mission-spec/src/core/history.ts
+2026-05-22T16:52:56+09:00 grep -n "mission-history" /home/chquan/projects/mission-spec/tests/commands/context.test.ts
+2026-05-22T16:53:01+09:00 npx tsc --noEmit 2>&1 | head -30
+2026-05-22T16:53:10+09:00 node -e "
+// If commits were emitted in wrong order, would test fail?
+// The test checks: expect(result.markdown).toContain('  ↳ commits: abc1234, def5678');
+// If order were reversed: '  ↳ commits: def5678, abc1234' — toContain would FAIL. ✓
+// So yes, the test is order-sensitive for the commits line.
+
+// But: both abc1234 and def5678 come from the SAME history entry (same entry object).
+// So the order is determined by the order they appear in related_commits array, not sort.
+// There's no multi-entry ordering to test here. This is fine for Task 1.
+console.log('Commit order test: single entry, order preserved from array → test is order-sensitive ✓');
+
+// Second gap: the test doesn't assert '↳ commits:' for criterion 2.
+// If the code had a bug that only renders commits for criterion 0, the test would pass anyway.
+console.log('Gap: missing commits assertion for criterion index 1');
+"
+2026-05-22T16:53:15+09:00 grep -n "legacy\|skip\|missing\|null\|no history\|no commit" /home/chquan/projects/mission-spec/tests/commands/context.test.ts
+2026-05-22T16:53:17+09:00 grep -n "unbound\|no commits" /home/chquan/projects/mission-spec/tests/commands/context.test.ts
+2026-05-22T16:53:21+09:00 npx vitest run tests/commands/context.test.ts 2>&1 | tail -20
+2026-05-22T16:53:25+09:00 ls /home/chquan/projects/mission-spec/docs/superpowers/plans/ 2>/dev/null && ls /home/chquan/projects/mission-spec/docs/superpowers/specs/ 2>/dev/null
+2026-05-22T16:53:29+09:00 grep -n "no new module\|no new export\|no new dep\|no new CLI\|no new schema" /home/chquan/projects/mission-spec/docs/superpowers/plans/2026-05-22-ms-context-claim-chain.md | head -20
+2026-05-22T16:53:32+09:00 grep -n "module\|export\|depend\|constraint\|Task 1\|task-1\|scaffold" /home/chquan/projects/mission-spec/docs/superpowers/plans/2026-05-22-ms-context-claim-chain.md | head -30
+2026-05-22T16:55:21+09:00 grep -n "normalizeHistoryData\|done_when_delta" /home/chquan/projects/mission-spec/src/schema/validator.ts | head -30
+2026-05-22T16:55:43+09:00 npm test -- tests/commands/context.test.ts 2>&1
+2026-05-22T16:55:47+09:00 node /home/chquan/projects/mission-spec/scripts/validate-schema.js 2>&1
+2026-05-22T16:55:53+09:00 git add src/commands/context.ts tests/commands/context.test.ts && git commit -m "$(cat <<'EOF'
+refactor: ms-context chain — drop dead optional chain, tighten happy-path assertion
+
+Address code review of 3735216:
+- Remove ?. on e.done_when_delta (non-optional per HistoryEntry type;
+  normalizeHistoryData guarantees presence)
+- Assert commits line appears exactly twice (once per criterion) in
+  happy-path test to catch per-index lookup regressions
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>
+EOF
+)"
+2026-05-22T16:55:59+09:00 git diff HEAD -- /home/chquan/projects/mission-spec/mission-history.yaml | head -5 2>&1; ls /home/chquan/projects/mission-spec/mission-history.yaml 2>&1
+2026-05-22T16:56:02+09:00 grep -n "mission-history\|impactful\|staged" /home/chquan/projects/mission-spec/.git/hooks/pre-commit 2>/dev/null | head -30; ls /home/chquan/projects/mission-spec/.git/hooks/ 2>&1
+2026-05-22T16:56:05+09:00 cat /home/chquan/projects/mission-spec/.claude/settings.json 2>/dev/null | grep -A5 "pre-commit\|hook" | head -30; ls /home/chquan/projects/mission-spec/.husky/ 2>/dev/null; ls /home/chquan/projects/mission-spec/scripts/ 2>&1
+2026-05-22T16:56:08+09:00 cat /home/chquan/projects/mission-spec/package.json | grep -A10 '"prepare"\|"pre-commit"\|"lint-staged"\|"husky"' 2>&1 | head -30
+2026-05-22T16:56:11+09:00 grep -r "Impactful staged\|mission-history commit validation" /home/chquan/projects/mission-spec/scripts/ 2>&1 | head -10
+2026-05-22T16:56:49+09:00 git add src/commands/context.ts tests/commands/context.test.ts mission-history.yaml && git commit -m "$(cat <<'EOF'
+refactor: ms-context chain — drop dead optional chain, tighten happy-path assertion
+
+Address code review of 3735216:
+- Remove ?. on e.done_when_delta (non-optional per HistoryEntry type;
+  normalizeHistoryData guarantees presence)
+- Assert commits line appears exactly twice (once per criterion) in
+  happy-path test to catch per-index lookup regressions
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>
+EOF
+)"
+2026-05-22T16:56:53+09:00 git log --oneline -3 2>&1
+2026-05-22T16:57:22+09:00 git log --oneline -5 && echo "---mission.yaml version---" && grep "version:" /home/chquan/projects/mission-spec/mission.yaml | head -2 && echo "---history meta---" && sed -n '1,15p' /home/chquan/projects/mission-spec/mission-history.yaml | tail -10 && echo "---recent history entries---" && grep -E "^\s+- change_id|semantic_version" /home/chquan/projects/mission-spec/mission-history.yaml | head -8
+2026-05-22T16:57:24+09:00 cat /home/chquan/projects/mission-spec/templates/pre-commit 2>/dev/null | head -80 && echo "---validate-history-commits.js head---" && head -60 /home/chquan/projects/mission-spec/scripts/validate-history-commits.js 2>/dev/null
+2026-05-22T16:58:29+09:00 sed -n '60,200p' /home/chquan/projects/mission-spec/scripts/validate-history-commits.js
+2026-05-22T16:58:49+09:00 awk '/MSC-2026-05-22-002/,/MSC-2026-04-29-003/' /home/chquan/projects/mission-spec/mission-history.yaml | head -60 && echo "===001===" && awk '/MSC-2026-05-22-001/,/MSC-2026-04-29-003/' /home/chquan/projects/mission-spec/mission-history.yaml | head -60
+2026-05-22T17:00:32+09:00 node scripts/validate-schema.js 2>&1
+2026-05-22T17:00:34+09:00 node scripts/validate-history-commits.js 2>&1
+2026-05-22T17:00:37+09:00 npm test 2>&1
+2026-05-22T17:01:01+09:00 git add mission-history.yaml && git commit -m "$(cat <<'EOF'
+fix: history — consolidate v1.23.1 ghost into v1.23.0 single release
+
+Task 1 implementation accidentally split into v1.23.0 (initial) + v1.23.1
+(review fix) entries. The plan calls for one v1.23.0 release spanning all
+11 task commits; patch refinements during implementation must append to
+v1.23.0's related_commits, not create new versions.
+
+Delete MSC-2026-05-22-002 (the v1.23.1 ghost), attribute both 3735216 and
+dca2545 to MSC-2026-05-22-001.related_commits in chronological order,
+restore meta to latest_version 1.23.0 + total_revisions 66.
+
+This commit only modifies mission-history.yaml, which is not in
+IMPACTFUL_PATH_PREFIXES, so it does not itself require history attribution.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>
+EOF
+)" 2>&1
+2026-05-22T17:01:07+09:00 git log --oneline -5 && git show --name-only HEAD
+2026-05-22T17:04:09+09:00 npm test -- tests/commands/context.test.ts -t "marks unbound" 2>&1
+2026-05-22T17:04:22+09:00 git add tests/commands/context.test.ts mission-history.yaml && git commit -m "$(cat <<'EOF'
+test: ms-context chain — unbound eval drift marker (Task 2)
+
+Adds describe block test that mission with partial done_when_refs renders
+**(unbound)** for criteria missing a ref.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>
+EOF
+)"
+2026-05-22T17:05:07+09:00 git show 39d7355 --stat
+2026-05-22T17:05:07+09:00 git log -1 --format='%H %s' 39d7355
+2026-05-22T17:05:10+09:00 git show 39d7355 -- tests/commands/context.test.ts
+2026-05-22T17:05:11+09:00 git show 39d7355 -- mission-history.yaml
+2026-05-22T17:05:12+09:00 git show 39d7355 -- src/commands/context.ts 2>/dev/null || echo "NO_DIFF: src/commands/context.ts not in commit"
+2026-05-22T17:05:15+09:00 npm test -- tests/commands/context.test.ts 2>&1 | tail -25
+2026-05-22T17:05:16+09:00 git show 39d7355 -- tests/commands/context.test.ts | grep -n "describe\|it(" | head -30
+2026-05-22T17:05:19+09:00 grep -n "describe\|it(" tests/commands/context.test.ts | head -40
+2026-05-22T17:06:21+09:00 grep -n "MSC-2026-05-22-001\|related_commits\|changes.modified\|modified:" /home/chquan/projects/mission-spec/mission-history.yaml | head -60
+2026-05-22T17:06:41+09:00 npm test -- tests/commands/context.test.ts -t "no matching history" 2>&1
+2026-05-22T17:06:42+09:00 npm test -- tests/commands/context.test.ts -t "empty related_commits" 2>&1
+2026-05-22T17:06:58+09:00 git add tests/commands/context.test.ts mission-history.yaml && git commit -m "$(cat <<'EOF'
+test: ms-context chain — no-commits drift markers (Task 3)
+
+Add two tests covering the **(no commits in history)** path: criterion
+absent from any history entry, and criterion present in delta but with
+empty related_commits.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>
+EOF
+)"
+2026-05-22T17:07:40+09:00 git show a9e4cc8 -- tests/commands/context.test.ts mission-history.yaml 2>&1 | head -300
+2026-05-22T17:07:41+09:00 git show a9e4cc8 --stat 2>&1
+2026-05-22T17:07:44+09:00 git show a9e4cc8 -- CHANGELOG.md 2>&1 | head -30
+2026-05-22T17:07:45+09:00 npm test -- tests/commands/context.test.ts 2>&1 | tail -20
+2026-05-22T17:07:49+09:00 git show a9e4cc8 --name-only 2>&1 | grep -v "^commit\|^Author\|^Date\|^$\|^    "
+2026-05-22T17:09:02+09:00 grep -n "MSC-2026-05-22-001\|related_commits\|changes.modified\|modified:" /home/chquan/projects/mission-spec/mission-history.yaml | head -50
+2026-05-22T17:09:35+09:00 npm test -- tests/commands/context.test.ts 2>&1
+2026-05-22T17:09:45+09:00 npm test -- tests/commands/context.test.ts 2>&1 | grep -A 30 "caps commits at 3"
+2026-05-22T17:09:54+09:00 grep -n "normalizeHistoryData\|done_when_delta\|normalize" /home/chquan/projects/mission-spec/src/schema/validator.ts | head -50
+2026-05-22T17:10:01+09:00 node -e "
+const { loadHistory } = await import('./dist/core/history.js').catch(() => null) || {};
+" 2>&1 | head -5
+2026-05-22T17:10:04+09:00 cat -n src/schema/validator.ts | head -40
+2026-05-22T17:10:07+09:00 grep -n "done_when_delta\|motivation_type\|change_sequence" /home/chquan/projects/mission-spec/src/schema/mission-history.schema.json | head -30
+2026-05-22T17:10:12+09:00 python3 -c "
+import json
+with open('/home/chquan/projects/mission-spec/src/schema/mission-history.schema.json') as f:
+    s = json.load(f)
+# Print required fields for timeline entries
+items = s.get('properties', {}).get('timeline', {}).get('items', {})
+print('Required:', items.get('required', []))
+print()
+# Print done_when_delta definition
+dwd = items.get('properties', {}).get('done_when_delta', {})
+print('done_when_delta:', json.dumps(dwd, indent=2))
+"
+2026-05-22T17:10:18+09:00 python3 -c "
+import json
+with open('/home/chquan/projects/mission-spec/src/schema/mission-history.schema.json') as f:
+    s = json.load(f)
+items = s.get('properties', {}).get('timeline', {}).get('items', {})
+impact = items.get('properties', {}).get('impact_scope', {})
+print('impact_scope:', json.dumps(impact, indent=2))
+" && python3 -c "
+import json
+with open('/home/chquan/projects/mission-spec/src/schema/mission.schema.json') as f:
+    s = json.load(f)
+dw = s.get('properties', {}).get('mission', {}).get('properties', {}).get('done_when', {})
+print('done_when schema:', json.dumps(dw, indent=2))
+"
+2026-05-22T17:10:30+09:00 node --input-type=module << 'EOF'
+import { mkdtempSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { tmpdir } from "node:os";
+import { stringify } from "yaml";
+import { loadHistory } from "./src/core/history.js";
+
+const tempDir = mkdtempSync(join(tmpdir(), "ms-debug-"));
+
+// Simulate writeHistory
+const entries = [
+  {
+    semantic_version: "1.2.0",
+    date: "2026-04-03",
+    done_when_delta_modified: ["high-traffic criterion"],
+    related_commits: ["aaa1", "bbb2", "ccc3"],
+  },
+];
+const timeline = entries.map((e, i) => ({
+  change_id: `MSC-TEST-${String(i).padStart(3, "0")}`,
+  semantic_version: e.semantic_version,
+  date: e.date,
+  author: "test",
+  change_type: "minor",
+  persistence: "permanent",
+  intent: "test entry",
+  changes: { added: [], modified: [], removed: [] },
+  done_when_delta: {
+    added: e.done_when_delta_added ?? [],
+    modified: e.done_when_delta_modified ?? [],
+    removed: [],
+  },
+  impact_scope: {},
+  breaking: false,
+  related_commits: e.related_commits ?? [],
+}));
+writeFileSync(
+  join(tempDir, "mission-history.yaml"),
+  stringify({
+    meta: {
+      mission_id: "test",
+      mission_title: "test",
+      tracking_since: "2026-01-01",
+      total_revisions: entries.length,
+      latest_version: entries[0]?.semantic_version ?? "0.0.0",
+    },
+    timeline,
+  }),
+);
+
+try {
+  const h = loadHistory(tempDir);
+  console.log("loadHistory success:", JSON.stringify(h?.timeline?.[0]?.done_when_delta));
+} catch(e) {
+  console.log("loadHistory ERROR:", e.message);
+}
+EOF
+2026-05-22T17:10:33+09:00 npm run build 2>&1 | tail -5 && ls /home/chquan/projects/mission-spec/dist/core/ 2>/dev/null
+2026-05-22T17:10:41+09:00 node --input-type=module << 'EOF'
+import { mkdtempSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { tmpdir } from "node:os";
+import { stringify } from "yaml";
+import { loadHistory } from "./dist/core/history.js";
+
+const tempDir = mkdtempSync(join(tmpdir(), "ms-debug-"));
+
+const entries = [
+  {
+    semantic_version: "1.2.0",
+    date: "2026-04-03",
+    done_when_delta_modified: ["high-traffic criterion"],
+    related_commits: ["aaa1", "bbb2", "ccc3"],
+  },
+  {
+    semantic_version: "1.1.0",
+    date: "2026-04-02",
+    done_when_delta_modified: ["high-traffic criterion"],
+    related_commits: ["ddd4", "eee5"],
+  },
+];
+const timeline = entries.map((e, i) => ({
+  change_id: `MSC-TEST-${String(i).padStart(3, "0")}`,
+  semantic_version: e.semantic_version,
+  date: e.date,
+  author: "test",
+  change_type: "minor",
+  persistence: "permanent",
+  intent: "test entry",
+  changes: { added: [], modified: [], removed: [] },
+  done_when_delta: {
+    added: e.done_when_delta_added ?? [],
+    modified: e.done_when_delta_modified ?? [],
+    removed: [],
+  },
+  impact_scope: {},
+  breaking: false,
+  related_commits: e.related_commits ?? [],
+}));
+writeFileSync(
+  join(tempDir, "mission-history.yaml"),
+  stringify({
+    meta: {
+      mission_id: "test",
+      mission_title: "test",
+      tracking_since: "2026-01-01",
+      total_revisions: entries.length,
+      latest_version: entries[0]?.semantic_version ?? "0.0.0",
+    },
+    timeline,
+  }),
+);
+
+try {
+  const h = loadHistory(tempDir);
+  console.log("loadHistory success, timeline length:", h?.timeline?.length);
+  console.log("Entry 0 delta:", JSON.stringify(h?.timeline?.[0]?.done_when_delta));
+  console.log("Entry 1 delta:", JSON.stringify(h?.timeline?.[1]?.done_when_delta));
+} catch(e) {
+  console.log("loadHistory ERROR:", e.message);
+}
+EOF
+2026-05-22T17:12:08+09:00 npm test -- tests/commands/context.test.ts 2>&1
+2026-05-22T17:12:14+09:00 python3 -c "
+import json
+with open('/home/chquan/projects/mission-spec/src/schema/mission.schema.json') as f:
+    s = json.load(f)
+dw = s.get('properties', {}).get('mission', {}).get('properties', {}).get('done_when', {})
+print('done_when schema:', json.dumps(dw, indent=2))
+"
+2026-05-22T17:12:25+09:00 node --input-type=module << 'EOF'
+import { mkdtempSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { tmpdir } from "node:os";
+import { stringify } from "yaml";
+import { generateContext } from "./dist/commands/context.js";
+
+const tempDir = mkdtempSync(join(tmpdir(), "ms-debug-"));
+
+writeFileSync(join(tempDir, "mission.yaml"), stringify({
+  mission: {
+    title: "Duplicate",
+    goal: "test",
+    done_when: ["repeated", "repeated"],
+  }
+}));
+
+const entries = [{
+  semantic_version: "1.0.0",
+  date: "2026-04-01",
+  done_when_delta_added: ["repeated"],
+  related_commits: ["dup1111"],
+}];
+const timeline = entries.map((e, i) => ({
+  change_id: `MSC-TEST-${String(i).padStart(3, "0")}`,
+  semantic_version: e.semantic_version,
+  date: e.date,
+  author: "test",
+  change_type: "minor",
+  persistence: "permanent",
+  intent: "test entry",
+  changes: { added: [], modified: [], removed: [] },
+  done_when_delta: {
+    added: e.done_when_delta_added ?? [],
+    modified: e.done_when_delta_modified ?? [],
+    removed: [],
+  },
+  impact_scope: {},
+  breaking: false,
+  related_commits: e.related_commits ?? [],
+}));
+writeFileSync(
+  join(tempDir, "mission-history.yaml"),
+  stringify({
+    meta: {
+      mission_id: "test",
+      mission_title: "test",
+      tracking_since: "2026-01-01",
+      total_revisions: entries.length,
+      latest_version: "1.0.0",
+    },
+    timeline,
+  }),
+);
+
+try {
+  const result = generateContext(tempDir);
+  console.log("MARKDOWN:\n", result.markdown);
+  const occurrences = (result.markdown.match(/↳ commits: dup1111\b/g) ?? []).length;
+  console.log("occurrences:", occurrences);
+} catch(e) {
+  console.log("ERROR:", e.message);
+}
+EOF
+2026-05-22T17:12:35+09:00 node --input-type=module << 'EOF'
+import { mkdtempSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { tmpdir } from "node:os";
+import { stringify } from "yaml";
+import { loadHistory } from "./dist/core/history.js";
+
+const tempDir = mkdtempSync(join(tmpdir(), "ms-debug-"));
+
+const entries = [{
+  semantic_version: "1.0.0",
+  date: "2026-04-01",
+  done_when_delta_added: ["repeated"],
+  related_commits: ["dup1111"],
+}];
+const timeline = entries.map((e, i) => ({
+  change_id: `MSC-TEST-${String(i).padStart(3, "0")}`,
+  semantic_version: e.semantic_version,
+  date: e.date,
+  author: "test",
+  change_type: "minor",
+  persistence: "permanent",
+  intent: "test entry",
+  changes: { added: [], modified: [], removed: [] },
+  done_when_delta: {
+    added: e.done_when_delta_added ?? [],
+    modified: [],
+    removed: [],
+  },
+  impact_scope: {},
+  breaking: false,
+  related_commits: e.related_commits ?? [],
+}));
+writeFileSync(
+  join(tempDir, "mission-history.yaml"),
+  stringify({
+    meta: {
+      mission_id: "test",
+      mission_title: "test",
+      tracking_since: "2026-01-01",
+      total_revisions: 1,
+      latest_version: "1.0.0",
+    },
+    timeline,
+  }),
+);
+
+try {
+  const h = loadHistory(tempDir);
+  console.log("Success, timeline[0].done_when_delta:", JSON.stringify(h?.timeline?.[0]?.done_when_delta));
+  console.log("related_commits:", JSON.stringify(h?.timeline?.[0]?.related_commits));
+} catch(e) {
+  console.log("ERROR:", e.message);
+}
+EOF
+2026-05-22T17:12:49+09:00 npm test -- tests/commands/context.test.ts 2>&1
+2026-05-22T17:13:05+09:00 git diff mission-history.yaml
+2026-05-22T17:13:07+09:00 git diff tests/commands/context.test.ts | head -100
+2026-05-22T17:13:15+09:00 git add tests/commands/context.test.ts mission-history.yaml && git commit -m "$(cat <<'EOF'
+test: ms-context chain — cap, semver sort, edge cases (Tasks 4-6)
+
+Adds 7 tests covering all remaining branches of renderDoneWhenChain:
+- recent 3 commits cap with +N more suffix
+- numeric semver desc sort (1.21.13 > 1.21.7 not lexicographic)
+- absent mission-history.yaml fallback
+- empty done_when produces no chain sub-lines (adapted: schema minItems:1 requires sole-criterion proxy)
+- duplicate criterion renders twice with same evidence
+- trim-tolerant criterion matching
+- legacy timeline entry without done_when_delta delta
+
+All SHAs in fixtures use valid 7-char hex (^[0-9a-f]{7,40}$ pattern enforced by schema).
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>
+EOF
+)"
+2026-05-22T17:13:20+09:00 git show --stat HEAD && echo "---" && grep "related_commits" /home/chquan/projects/mission-spec/mission-history.yaml | head -1
+2026-05-22T17:13:23+09:00 grep "related_commits: \[\"3735216" /home/chquan/projects/mission-spec/mission-history.yaml
+2026-05-22T17:14:18+09:00 git show 94990ce -- tests/commands/context.test.ts
+2026-05-22T17:14:19+09:00 git show 94990ce -- mission-history.yaml | head -60
+2026-05-22T17:14:19+09:00 git show 94990ce --stat
+2026-05-22T17:14:22+09:00 npm test -- tests/commands/context.test.ts 2>&1 | tail -20
+2026-05-22T17:14:23+09:00 git show 94990ce -- src/commands/context.ts | head -5
+2026-05-22T17:14:27+09:00 git show 94990ce -- mission-history.yaml | grep -A5 "related_commits"
+2026-05-22T17:14:27+09:00 git show 94990ce -- tests/commands/context.test.ts | grep -E "related_commits|done_when_delta" | grep -v "^[+-]" ; git show 94990ce -- tests/commands/context.test.ts | grep "related_commits"
+2026-05-22T17:14:30+09:00 git show 94990ce -- CHANGELOG.md | head -20
+2026-05-22T17:14:31+09:00 git show 94990ce --name-only | grep "^src/"
+2026-05-22T17:14:35+09:00 echo "aaa1111 bbb2222 ccc3333 ddd4444 eee5555 01d7aaa 01d7bbb 1e713aa dab1111 0cafe11 1e9ac01" | tr ' ' '\n' | while read sha; do echo "$sha: $(echo $sha | grep -cP '^[0-9a-f]{7,40}$') valid"; done
+2026-05-22T17:14:36+09:00 git show 94990ce -- tests/commands/context.test.ts | grep -c "^+" | head -1 ; git show 94990ce -- tests/commands/context.test.ts | grep "^+.*it(" | grep -v "^---"
+2026-05-22T17:16:02+09:00 grep -n "MSC-2026-05-22-001\|related_commits\|done_when_delta\|changes:" /home/chquan/projects/mission-spec/mission-history.yaml | head -60
+2026-05-22T17:16:53+09:00 node scripts/validate-schema.js
+2026-05-22T17:16:56+09:00 npm test -- tests/commands/context.test.ts 2>&1 | tail -20
+2026-05-22T17:16:59+09:00 node scripts/verify-dogfooding.js
+2026-05-22T17:17:02+09:00 git add /home/chquan/projects/mission-spec/mission.yaml /home/chquan/projects/mission-spec/mission-history.yaml
+2026-05-22T17:17:08+09:00 git commit -m "$(cat <<'EOF'
+fix: v1.23.0 — bind ms-context to functional contract (Tasks 7-8)
+
+Add the v1.23.0 contract surface to mission.yaml: bump version 1.22.2 →
+1.23.0; add done_when[11], done_when_refs[11] eval-ref binding, and
+evals item ms_context_chain_functional whose command runs the
+tests/commands/context.test.ts suite; bump lineage.total_revisions
+65 → 66.
+
+Align mission-history.yaml MSC-2026-05-22-001 done_when_delta.added
+to record the new criterion as the v1.23.0 delta.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>
+EOF
+)"
+2026-05-22T17:17:50+09:00 git show 9f14a9f --stat
+2026-05-22T17:17:51+09:00 git show 9f14a9f -- mission.yaml mission-history.yaml 2>&1
+2026-05-22T17:17:55+09:00 node scripts/validate-schema.js 2>&1
+2026-05-22T17:17:56+09:00 npm test 2>&1
+2026-05-22T17:18:04+09:00 node scripts/verify-dogfooding.js 2>&1
+2026-05-22T17:18:12+09:00 node bin/mission-spec.js eval . 2>&1 | tail -30
+2026-05-22T17:18:35+09:00 ls -la /home/chquan/projects/mission-spec/.mission/snapshots/ | grep "2026-05-22"
+2026-05-22T17:18:38+09:00 node bin/mission-spec.js eval . 2>&1 | grep -E "ms_context_chain_functional|PASS|FAIL" | head -20
+2026-05-22T17:19:04+09:00 grep "ms-context API" /home/chquan/projects/mission-spec/mission.yaml
+2026-05-22T17:19:07+09:00 grep "ms-context API" /home/chquan/projects/mission-spec/mission-history.yaml
+2026-05-22T17:19:08+09:00 node bin/mission-spec.js eval . 2>&1 | grep -A 2 -B 2 "context\|chain\|11"
+2026-05-22T17:19:34+09:00 node bin/mission-spec.js eval . 2>&1
+2026-05-22T17:19:59+09:00 grep "version:" /home/chquan/projects/mission-spec/.mission/snapshots/2026-05-22_v1.23.0_mission.yaml | head -5
+2026-05-22T17:20:05+09:00 diff <(python3 -c "
+import re, sys
+with open('/home/chquan/projects/mission-spec/mission.yaml') as f:
+    content = f.read()
+m = re.search(r'done_when:.*?(?=\n  #|\n  done_when_refs)', content, re.DOTALL)
+if m:
+    lines = m.group(0).split('\n')
+    for l in lines:
+        if 'ms-context API' in l:
+            # Extract just the string value
+            val = l.strip().lstrip('- ').strip('\"')
+            print(repr(val))
+") <(python3 -c "
+import re
+with open('/home/chquan/projects/mission-spec/mission-history.yaml') as f:
+    content = f.read()
+lines = content.split('\n')
+for l in lines:
+    if 'ms-context API' in l and 'done_when_delta' not in l and 'pass_criteria' not in l:
+        val = l.strip().lstrip('- ').strip('\"')
+        print(repr(val))
+")
+2026-05-22T17:20:12+09:00 python3 -c "
+with open('/home/chquan/projects/mission-spec/mission.yaml') as f:
+    mission_lines = f.readlines()
+with open('/home/chquan/projects/mission-spec/mission-history.yaml') as f:
+    history_lines = f.readlines()
+
+mission_crit = None
+history_crit = None
+
+for i, l in enumerate(mission_lines):
+    if 'ms-context API' in l and 'pass_criteria' not in l:
+        mission_crit = l
+        print(f'mission.yaml line {i+1}: {repr(l)}')
+
+for i, l in enumerate(history_lines):
+    if 'ms-context API' in l and 'pass_criteria' not in l:
+        history_crit = l
+        print(f'mission-history.yaml line {i+1}: {repr(l)}')
+
+if mission_crit and history_crit:
+    m_val = mission_crit.strip().lstrip('- ').strip('\"')
+    h_val = history_crit.strip().lstrip('- ').strip('\"')
+    print(f'\nmission.yaml   value: {repr(m_val)}')
+    print(f'history value:       {repr(h_val)}')
+    print(f'\nByte-identical: {m_val == h_val}')
+"
+2026-05-22T17:20:20+09:00 python3 -c "
+with open('/home/chquan/projects/mission-spec/mission.yaml') as f:
+    content = f.read()
+import re
+
+# Check done_when list ordering (index 11 should be last)
+dw_block = re.search(r'done_when:\s*\n(.*?)(?=\n  #|\n  done_when_refs)', content, re.DOTALL)
+if dw_block:
+    items = [l.strip().lstrip('- ') for l in dw_block.group(1).split('\n') if l.strip().startswith('-')]
+    print('done_when items:')
+    for i, item in enumerate(items):
+        print(f'  [{i}] {item[:80]}')
+
+# Check done_when_refs ordering
+dwr_block = re.search(r'done_when_refs:\s*\n(.*?)(?=\n  # approvals|\n\n  # Self-dog)', content, re.DOTALL)
+if dwr_block:
+    items = [l.strip() for l in dwr_block.group(1).split('\n') if l.strip().startswith('-')]
+    print('\ndone_when_refs items:')
+    for item in items:
+        print(f'  {item}')
+
+# Check evals block for ms_context_chain_functional
+evals_idx = content.find('ms_context_chain_functional')
+if evals_idx != -1:
+    print('\nms_context_chain_functional eval block:')
+    snippet = content[max(0, evals_idx-50):evals_idx+300]
+    print(snippet)
+"
+2026-05-22T17:20:21+09:00 ls -la /home/chquan/projects/mission-spec/.mission/snapshots/2026-05-22_v1.23.0_mission.yaml && head -20 /home/chquan/projects/mission-spec/.mission/snapshots/2026-05-22_v1.23.0_mission.yaml
+2026-05-22T17:20:26+09:00 python3 -c "
+import yaml
+with open('/home/chquan/projects/mission-spec/mission.yaml') as f:
+    data = yaml.safe_load(f)
+evals = data['mission']['evals']
+for e in evals:
+    if e.get('name') == 'ms_context_chain_functional':
+        print('name:', e['name'])
+        print('type:', e['type'])
+        print('command:', e['command'])
+        print('pass_criteria:', e['pass_criteria'])
+"
+2026-05-22T17:20:27+09:00 ls /home/chquan/projects/mission-spec/tests/commands/context.test.ts 2>&1 && wc -l /home/chquan/projects/mission-spec/tests/commands/context.test.ts
+2026-05-22T17:20:30+09:00 npm test -- tests/commands/context.test.ts 2>&1 | tail -15
+2026-05-22T17:20:36+09:00 python3 -c "
+with open('/home/chquan/projects/mission-spec/mission.yaml') as f:
+    content = f.read()
+# Check that package.json version hasn't been updated (known minor issue: test runner reports 1.22.2)
+import re
+title_m = re.search(r'title: \"(.+?)\"', content)
+version_m = re.search(r'version: \"(.+?)\"', content)
+print('title:', title_m.group(1) if title_m else 'NOT FOUND')
+print('version:', version_m.group(1) if version_m else 'NOT FOUND')
+# Check total_revisions
+rev_m = re.search(r'total_revisions: (\d+)', content)
+print('total_revisions:', rev_m.group(1) if rev_m else 'NOT FOUND')
+"
+2026-05-22T17:20:39+09:00 python3 -c "
+import yaml
+with open('/home/chquan/projects/mission-spec/mission-history.yaml') as f:
+    data = yaml.safe_load(f)
+# Find MSC-2026-05-22-001
+for entry in data['timeline']:
+    if entry.get('change_id') == 'MSC-2026-05-22-001':
+        print('change_id:', entry['change_id'])
+        print('semantic_version:', entry.get('semantic_version'))
+        print('related_commits:', entry.get('related_commits'))
+        print('done_when_delta.added:', entry['done_when_delta']['added'])
+        print('changes.modified count:', len(entry['changes']['modified']))
+        print('changes.modified last:', entry['changes']['modified'][-1])
+        break
+"
+2026-05-22T17:20:43+09:00 # Note: npm test reports version 1.22.2 - check package.json
+python3 -c "
+import json
+with open('/home/chquan/projects/mission-spec/package.json') as f:
+    data = json.load(f)
+print('package.json version:', data.get('version'))
+"
+2026-05-22T17:20:48+09:00 git log --oneline -5
+2026-05-22T17:22:03+09:00 npm test 2>&1 | tail -20
+2026-05-22T17:22:11+09:00 git log --oneline -5
+2026-05-22T17:22:15+09:00 node scripts/validate-schema.js 2>&1; echo "EXIT:$?"
+2026-05-22T17:22:16+09:00 node scripts/verify-dogfooding.js 2>&1; echo "EXIT:$?"
+2026-05-22T17:22:16+09:00 node scripts/verify-registry.js 2>&1; echo "EXIT:$?"
+2026-05-22T17:22:20+09:00 node scripts/verify-readme.js 2>&1; echo "EXIT:$?"
+2026-05-22T17:22:21+09:00 node scripts/verify-reconstruction.js 2>&1; echo "EXIT:$?"
+2026-05-22T17:22:22+09:00 node scripts/validate-history-commits.js 2>&1; echo "EXIT:$?"
+2026-05-22T17:22:23+09:00 node scripts/convert-platforms.js --verify 2>&1; echo "EXIT:$?"
+2026-05-22T17:22:23+09:00 node bin/mission-spec.js eval . 2>&1; echo "EXIT:$?"
+2026-05-22T17:22:51+09:00 grep -n "378" /home/chquan/projects/mission-spec/.mission/architecture/REBUILD_PLAYBOOK.md | head -20
+2026-05-22T17:22:52+09:00 grep -n "378" /home/chquan/projects/mission-spec/.mission/architecture/TRACE_MATRIX.yaml | head -20
+2026-05-22T17:22:55+09:00 find /home/chquan/projects/mission-spec -name "REBUILD_PLAYBOOK*" -o -name "TRACE_MATRIX*" 2>/dev/null
+2026-05-22T17:22:55+09:00 grep -n "378" /home/chquan/projects/mission-spec/scripts/verify-registry.js | head -20
+2026-05-22T17:22:58+09:00 grep -n "378" /home/chquan/projects/mission-spec/.mission/reconstruction/REBUILD_PLAYBOOK.md
+2026-05-22T17:22:59+09:00 grep -n "378" /home/chquan/projects/mission-spec/.mission/traceability/TRACE_MATRIX.yaml
+2026-05-22T17:23:08+09:00 grep -n "cases:" /home/chquan/projects/mission-spec/.mission/traceability/TRACE_MATRIX.yaml | awk -F': ' '{sum+=$2} END {print "total cases sum:", sum}'
+2026-05-22T17:23:09+09:00 node scripts/verify-registry.js 2>&1 | grep "TRACE_MATRIX"
+2026-05-22T17:23:35+09:00 grep -c "^\s*it(" /home/chquan/projects/mission-spec/tests/commands/context.test.ts; grep -c "^\s*test(" /home/chquan/projects/mission-spec/tests/commands/context.test.ts 2>/dev/null || true
+2026-05-22T17:23:39+09:00 node -e "
+const fs = require('fs');
+const ts = require('typescript');
+function count(p) {
+  const src = fs.readFileSync(p,'utf-8');
+  const sf = ts.createSourceFile(p, src, ts.ScriptTarget.Latest, true);
+  let c=0;
+  function visit(n) {
+    if(ts.isCallExpression(n)){const e=n.expression;if(ts.isIdentifier(e)&&(e.text==='it'||e.text==='test'))c++;}
+    ts.forEachChild(n,visit);
+  }
+  visit(sf);
+  return c;
+}
+console.log('context.test.ts:', count('tests/commands/context.test.ts'));
+console.log('status.test.ts:', count('tests/commands/status.test.ts'));
+" 2>&1
+2026-05-22T17:23:44+09:00 grep -n "it\|test" /home/chquan/projects/mission-spec/tests/commands/context.test.ts | head -40
+2026-05-22T17:23:46+09:00 grep -n "^\s*it(" /home/chquan/projects/mission-spec/tests/commands/context.test.ts
+2026-05-22T17:24:15+09:00 node scripts/verify-registry.js 2>&1; echo "EXIT:$?"
+2026-05-22T17:24:19+09:00 node scripts/generate-architecture.js 2>&1 && git -C /home/chquan/projects/mission-spec status --short
+2026-05-22T17:24:24+09:00 grep -n "related_commits\|MSC-2026-05-22-001\|changes:" /home/chquan/projects/mission-spec/mission-history.yaml | head -30
+2026-05-22T17:24:48+09:00 node -e "import('./dist/index.js').then(m => { const c = m.generateContext('.'); const lines = c.markdown.split('\n'); const idx = lines.findIndex(l => l.includes('ms-context API가')); if (idx === -1) { console.error('criterion not found in output'); process.exit(1); } console.log(lines.slice(idx, idx + 3).join('\n')); });" 2>&1
+2026-05-22T17:25:00+09:00 node -e "
+import('./dist/index.js').then(m => {
+  const c = m.generateContext('.');
+  const lines = c.markdown.split('\n');
+  const idx = lines.findIndex(l => l.includes('ms-context API가'));
+  if (idx === -1) { console.error('criterion not found'); process.exit(1); }
+  // Print more context
+  console.log(lines.slice(idx, idx + 5).join('\n'));
+  
+  // Check for problems
+  const section = lines.slice(idx, idx+5).join('\n');
+  if (section.includes('(unbound)')) { console.error('ERROR: unbound!'); process.exit(1); }
+  if (section.includes('no commits in history')) { console.error('ERROR: no commits!'); process.exit(1); }
+  console.log('\\n--- PASS: no drift markers ---');
+});" 2>&1
+2026-05-22T17:25:07+09:00 git -C /home/chquan/projects/mission-spec status --short
+2026-05-22T17:25:09+09:00 git -C /home/chquan/projects/mission-spec add mission-history.yaml .mission/reconstruction/REBUILD_PLAYBOOK.md .mission/traceability/TRACE_MATRIX.yaml
+2026-05-22T17:25:18+09:00 git -C /home/chquan/projects/mission-spec commit -m "$(cat <<'EOF'
+chore: v1.23.0 — close backfill for final commit attribution (Task 11)
+
+Append 9f14a9f (Tasks 7-8 bundle commit) to MSC-2026-05-22-001.related_commits
+to close the v1.23.0 commit attribution chain (6 SHAs total across the entire
+ms-context claim-chain feature implementation).
+
+Also fix registry drift (REBUILD_PLAYBOOK.md + TRACE_MATRIX.yaml): test count
+378 → 389 reflecting the 11 new claim-chain tests added in context.test.ts
+(Tasks 1-6). TRACE_MATRIX working-tree version label updated to v1.23.0.
+
+This commit only modifies .mission/ artefacts and mission-history.yaml
+(not in IMPACTFUL_PATH_PREFIXES), so it does not itself require
+self-attribution per validate-history-commits.js.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>
+EOF
+)"
+2026-05-22T17:25:23+09:00 git -C /home/chquan/projects/mission-spec log --oneline -10
+2026-05-22T17:25:23+09:00 git -C /home/chquan/projects/mission-spec status --short
+2026-05-22T17:25:24+09:00 node scripts/validate-history-commits.js 2>&1; echo "EXIT:$?"
+2026-05-22T17:25:25+09:00 node bin/mission-spec.js eval . 2>&1 | tail -20
+2026-05-22T17:26:48+09:00 git log --oneline 754b5c9..HEAD
+2026-05-22T17:26:49+09:00 ls /home/chquan/projects/mission-spec/docs/superpowers/specs/ 2>/dev/null && ls /home/chquan/projects/mission-spec/docs/superpowers/plans/ 2>/dev/null
+2026-05-22T17:26:56+09:00 git diff 754b5c9..HEAD -- src/commands/context.ts
+2026-05-22T17:26:59+09:00 npm test -- tests/commands/context.test.ts 2>&1 | tail -20
+2026-05-22T17:27:05+09:00 git log 754b5c9..HEAD --format='%H %s %B' | grep -i "no-verify"
+2026-05-22T17:27:21+09:00 grep -n "MSC-2026-05-22-001\|latest_version\|total_revisions\|1\.23\.1\|v1\.23\.1" /home/chquan/projects/mission-spec/mission-history.yaml | head -30
+2026-05-22T17:27:22+09:00 npx tsc --noEmit 2>&1
+2026-05-22T17:27:26+09:00 grep -c "1\.23\.1\|v1\.23\.1" /home/chquan/projects/mission-spec/mission-history.yaml
+2026-05-22T17:27:29+09:00 node scripts/verify-dogfooding.js 2>&1
+2026-05-22T17:27:29+09:00 node scripts/verify-registry.js 2>&1
+2026-05-22T17:27:33+09:00 node scripts/verify-readme.js 2>&1 && node scripts/verify-reconstruction.js 2>&1 && node scripts/validate-history-commits.js 2>&1
+2026-05-22T17:27:34+09:00 node bin/mission-spec.js eval . 2>&1
+2026-05-22T17:27:56+09:00 node -e "import('./dist/index.js').then(m => { const c = m.generateContext('.'); console.log(c.markdown.split('\n').slice(0, 60).join('\n')); });" 2>&1
+2026-05-22T17:27:57+09:00 ls /home/chquan/projects/mission-spec/src/core/ && ls /home/chquan/projects/mission-spec/src/commands/ 2>&1
+2026-05-22T17:28:01+09:00 ls /home/chquan/projects/mission-spec/src/commands/graph.ts /home/chquan/projects/mission-spec/src/commands/affected.ts /home/chquan/projects/mission-spec/src/core/graph.ts 2>&1
+2026-05-22T17:28:06+09:00 git diff 754b5c9..HEAD -- package.json | grep "^+" | grep -v "^+++"
+2026-05-22T17:28:09+09:00 git diff 754b5c9..HEAD -- mission-history.yaml | grep -E "^\+.*1\.23\.1" | head -10
+2026-05-22T17:28:09+09:00 node scripts/validate-schema.js 2>&1
+2026-05-22T17:28:12+09:00 git diff 754b5c9..HEAD --name-only
+2026-05-22T17:28:13+09:00 git show bcd0b86 --stat 2>&1
+2026-05-22T17:28:16+09:00 grep -c "done_when_refs\|done_when" /home/chquan/projects/mission-spec/mission.yaml | head -5 && grep -E "^    - " /home/chquan/projects/mission-spec/mission.yaml | head -15
+2026-05-22T17:28:20+09:00 python3 -c "
+import yaml, json
+with open('/home/chquan/projects/mission-spec/mission.yaml') as f:
+    d = yaml.safe_load(f)
+m = d['mission']
+print('done_when count:', len(m.get('done_when', [])))
+print('done_when_refs count:', len(m.get('done_when_refs', [])))
+print('evals count:', len(m.get('evals', [])))
+print('version:', m.get('version'))
+print('lineage.total_revisions:', m.get('lineage', {}).get('total_revisions'))
+eval_names = [e['name'] for e in m.get('evals', [])]
+print('ms_context_chain_functional in evals:', 'ms_context_chain_functional' in eval_names)
+refs = m.get('done_when_refs', [])
+ref11 = [r for r in refs if r['index'] == 11]
+print('done_when_refs[11]:', ref11)
+print('done_when[11]:', m.get('done_when', [])[11] if len(m.get('done_when', [])) > 11 else 'MISSING')
+"
+2026-05-22T17:28:28+09:00 python3 -c "
+import yaml
+with open('/home/chquan/projects/mission-spec/mission-history.yaml') as f:
+    d = yaml.safe_load(f)
+meta = d['meta']
+print('meta.latest_version:', meta['latest_version'])
+print('meta.total_revisions:', meta['total_revisions'])
+entry = d['timeline'][0]
+print('change_id:', entry['change_id'])
+print('semantic_version:', entry['semantic_version'])
+print('related_commits:', entry['related_commits'])
+print('done_when_delta.added:', entry['done_when_delta']['added'])
+print('No v1.23.1:', all(e['semantic_version'] != '1.23.1' for e in d['timeline']))
+"
+2026-05-22T17:28:36+09:00 # Check related_commits: only 6 SHAs — plan says 10 commits but only 6 non-chore commits
+# Let's understand why it's 6 not all 8 commits in the chain
+git log --oneline 754b5c9..HEAD
+echo "---"
+# The plan's step 11 said: 10 commits (Tasks 1-10), but the chain shows 8 commits
+# Let's count: 3735216 dca2545 bcd0b86 39d7355 a9e4cc8 94990ce 9f14a9f a516262 = 8
+# In related_commits: 3735216 dca2545 39d7355 a9e4cc8 94990ce 9f14a9f = 6
+# Missing: bcd0b86 (history-only change) and a516262 (backfill commit itself = Task 11)
+# bcd0b86 is CHANGELOG + history-only, not impactful path
+# a516262 would be self-referential (it's the backfill commit)
+echo "Commits in related_commits vs chain:"
+echo "In chain not in related_commits:"
+for sha in a516262 bcd0b86; do git log --oneline $sha^! 2>/dev/null; done
+2026-05-22T17:28:41+09:00 # The plan notes impactful path check for backfill — verify this
+# bcd0b86 modifies only CHANGELOG.md + mission-history.yaml (not impactful source)
+# a516262 is the backfill commit itself (self-referential is OK per plan notes)
+# Let's verify what impactful paths are defined
+grep -A 10 "IMPACTFUL_PATH" /home/chquan/projects/mission-spec/scripts/validate-history-commits.js 2>/dev/null | head -20
+2026-05-22T17:28:42+09:00 git show bcd0b86 --name-only | grep -v "^commit\|^Author\|^Date\|^$\|^    "
+2026-05-22T17:28:46+09:00 git show a516262 --name-only | grep -v "^commit\|^Author\|^Date\|^$\|^    "
+2026-05-22T17:28:52+09:00 # Now check: did the smoke test show 'no commits in history' for criteria 0-5?
+# That's because those criteria text doesn't appear in done_when_delta of any history entry
+# Let's check if this is expected behavior - criteria 0-5 were added before history tracking
+node -e "
+const {execSync} = require('child_process');
+const result = execSync('python3 -c \"
+import yaml
+with open(\\\"mission-history.yaml\\\") as f: d = yaml.safe_load(f)
+seen = set()
+for e in d[\\\"timeline\\\"]:
+    for s in (e.get(\\\"done_when_delta\\\",{}).get(\\\"added\\\",[]) or []):
+        seen.add(s.strip())
+    for s in (e.get(\\\"done_when_delta\\\",{}).get(\\\"modified\\\",[]) or []):
+        seen.add(s.strip())
+
+with open(\\\"mission.yaml\\\") as f: m = yaml.safe_load(f)
+for i, dw in enumerate(m[\\\"mission\\\"][\\\"done_when\\\"]):
+    matched = dw.strip() in seen
+    print(f\\\"[{i}] matched={matched}: {dw[:60]}\\\")
+\"', {shell: true, cwd: '/home/chquan/projects/mission-spec'}).toString();
+console.log(result);
+"
+2026-05-22T17:28:56+09:00 python3 -c "
+import yaml
+with open('mission-history.yaml') as f: d = yaml.safe_load(f)
+seen = set()
+for e in d['timeline']:
+    for s in (e.get('done_when_delta',{}).get('added',[]) or []):
+        seen.add(s.strip())
+    for s in (e.get('done_when_delta',{}).get('modified',[]) or []):
+        seen.add(s.strip())
+
+with open('mission.yaml') as f: m = yaml.safe_load(f)
+for i, dw in enumerate(m['mission']['done_when']):
+    matched = dw.strip() in seen
+    print(f'[{i}] matched={matched}: {dw[:70]}')
+"
+2026-05-22T17:29:03+09:00 # Check if this is a pre-existing gap (criteria 0-5, 10 having no history delta)
+# Look at what history entry first added criteria 0-5, 10
+python3 -c "
+import yaml
+with open('mission-history.yaml') as f: d = yaml.safe_load(f)
+# Search backwards (timeline is newest-first, so reversed = oldest-first)
+targets = {
+    'ms-init': 'ms-init API',
+    'ms-eval': 'ms-eval API가 done_when 기준별',
+    'Living': 'Living Asset Registry가 scaffolded',
+}
+for e in reversed(d['timeline']):
+    for s in (e.get('done_when_delta',{}).get('added',[]) or []):
+        for k, v in targets.items():
+            if v in s:
+                print(f'{k} first added in: {e[\"semantic_version\"]} {e[\"change_id\"]} done_when_delta.added: {s[:60]}')
+"
+2026-05-22T17:29:06+09:00 python3 -c "
+import yaml
+with open('mission-history.yaml') as f: d = yaml.safe_load(f)
+# Find MSC-2026-04-24-005
+for e in d['timeline']:
+    if e['change_id'] == 'MSC-2026-04-24-005':
+        print('done_when_delta.added:', e.get('done_when_delta',{}).get('added',[]))
+        break
+"
+2026-05-22T17:29:14+09:00 # The history entry for criterion 10 uses a different format "done_when[10]: '...'"
+# which won't trim-match the plain criterion text. This is a pre-existing drift signal —
+# which is EXACTLY what the spec says the chain should expose.
+# Similarly criteria 0-5 were added before history tracking started.
+# Let's confirm the smoke output we saw is correct: criteria 0-5, 10 show "(no commits in history)"
+# This is the INTENDED behavior - drift exposure, not a bug.
+
+# Now verify the optional-chain question: spec §4.3 uses optional chaining (e.done_when_delta?.added ?? [])
+# but the impl at line 229 uses e.done_when_delta.added directly (no optional chain)
+# This was the fix in commit dca2545 — confirm the MissionHistory type requires done_when_delta
+grep -n "done_when_delta" /home/chquan/projects/mission-spec/src/core/history.ts | head -15
+2026-05-22T17:29:20+09:00 grep -n "timeline\|TimelineEntry\|done_when_delta" /home/chquan/projects/mission-spec/src/core/history.ts | head -25
+2026-05-22T17:29:27+09:00 # dca2545 commit: dropped optional chain because HistoryEntry.done_when_delta is required (non-optional)
+# Let's verify what exactly changed in dca2545
+git show dca2545 --stat && git show dca2545 -- tests/commands/context.test.ts | head -30
+2026-05-22T17:29:33+09:00 # Final check: verify the "legacy entry without done_when_delta" test
+# The test uses writeHistory which always provides done_when_delta (with empty arrays)
+# Let's check if the test actually covers the path described in spec
+# Look at test line 454 onward which we already read
+# The test verifies a legacy entry where the criterion is NOT in delta -> no commits
+# This is the closest synthetic equivalent
+
+# Also, one thing to investigate: the plan says "empty done_when" test but
+# the schema requires minItems:1. Let's confirm the test was adapted correctly
+grep -n "emits no\|empty\|single\|sole" /home/chquan/projects/mission-spec/tests/commands/context.test.ts
+2026-05-22T17:29:38+09:00 # The plan's "done_when=[]" test was adapted to "single criterion with no phantom extra entries"
+# since schema requires minItems:1. The test still validates the boundary correctly.
+
+# Final verification: the snapshot
+ls -la /home/chquan/projects/mission-spec/.mission/snapshots/2026-05-22_v1.23.0_mission.yaml
+grep "version" /home/chquan/projects/mission-spec/.mission/snapshots/2026-05-22_v1.23.0_mission.yaml | head -3
+2026-05-22T17:29:40+09:00 npm test 2>&1 | tail -15
+2026-05-22T17:31:08+09:00 npm test 2>&1 | tail -15 && echo "---branch state---" && git rev-parse --abbrev-ref HEAD && git rev-parse --git-dir && git rev-parse --git-common-dir && echo "---ahead of origin---" && git log --oneline origin/main..HEAD 2>/dev/null | head -15
