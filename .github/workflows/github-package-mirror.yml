@@ -28,7 +28,7 @@ jobs:
       packages: write
     steps:
       - name: Checkout package source
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           ref: ${{ inputs.ref }}
           fetch-depth: 0
