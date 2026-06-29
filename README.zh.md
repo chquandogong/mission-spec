@@ -1,3 +1,6 @@
+> [!WARNING]
+> **已弃用 · 已归档 (2026-06-29).** Mission Spec 不再维护。其用途现已由 agent-CLI 原生能力（Claude Code auto-memory、Codex `/goal`、Antigravity Knowledge Items）加上常规 CI 覆盖。仍可安装以供参考。**最终版本：v1.23.0。** 完整理由见 **[DEPRECATED.md](DEPRECATED.md)**。
+
 <p align="center">
   <a href="https://github.com/chquandogong/mission-spec/blob/main/README.md">English</a> | <a href="https://github.com/chquandogong/mission-spec/blob/main/README.ko.md">한국어</a> | 中文
 </p>
@@ -35,23 +38,23 @@ Mission Spec 不是编排框架。它是一个可移植的、运行级别的任�
 
 ## 一览
 
-| 层 | 提供内容 |
-| --- | --- |
-| Contract | `mission.yaml` 记录目标、约束、完成条件和设计引用。 |
-| Evaluation | `evals[]` + `done_when_refs[]` 支持 automated、manual、LLM-eval、LLM-judge gate。 |
-| Reporting | CLI/API 生成 status、eval、report、context、snapshot、backfill 输出。 |
-| Governance | `mission-history.yaml`、MDR、snapshot、architecture/API registry、traceability asset 保留变更原因。 |
-| Distribution | 带 sigstore provenance 的 npm 包，以及 Claude Code plugin/skill bundle。 |
+| 层           | 提供内容                                                                                            |
+| ------------ | --------------------------------------------------------------------------------------------------- |
+| Contract     | `mission.yaml` 记录目标、约束、完成条件和设计引用。                                                 |
+| Evaluation   | `evals[]` + `done_when_refs[]` 支持 automated、manual、LLM-eval、LLM-judge gate。                   |
+| Reporting    | CLI/API 生成 status、eval、report、context、snapshot、backfill 输出。                               |
+| Governance   | `mission-history.yaml`、MDR、snapshot、architecture/API registry、traceability asset 保留变更原因。 |
+| Distribution | 带 sigstore provenance 的 npm 包，以及 Claude Code plugin/skill bundle。                            |
 
 ## 快速链接
 
-| 需求 | 从这里开始 |
-| --- | --- |
-| 安装或运行 CLI | [5 分钟安装指南](#5-分钟安装指南) |
-| 在 TypeScript 中使用 | [使用方法](#使用方法) |
-| 理解完成 gate | [显式 gate 绑定](#显式-gate-绑定v1210) |
-| 审计项目历史 | [Living Asset Registry](#living-asset-registryv150) 和 [`mission-history.yaml`](mission-history.yaml) |
-| 浏览长文档 | [文档索引](https://github.com/chquandogong/mission-spec/blob/main/DOCUMENTATION.md) |
+| 需求                 | 从这里开始                                                                                            |
+| -------------------- | ----------------------------------------------------------------------------------------------------- |
+| 安装或运行 CLI       | [5 分钟安装指南](#5-分钟安装指南)                                                                     |
+| 在 TypeScript 中使用 | [使用方法](#使用方法)                                                                                 |
+| 理解完成 gate        | [显式 gate 绑定](#显式-gate-绑定v1210)                                                                |
+| 审计项目历史         | [Living Asset Registry](#living-asset-registryv150) 和 [`mission-history.yaml`](mission-history.yaml) |
+| 浏览长文档           | [文档索引](https://github.com/chquandogong/mission-spec/blob/main/DOCUMENTATION.md)                   |
 
 ## 核心流程
 

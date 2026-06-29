@@ -1,3 +1,6 @@
+> [!WARNING]
+> **Deprecated · 아카이브 (2026-06-29).** Mission Spec은 더 이상 유지보수되지 않습니다. 그 목적은 이제 agent-CLI native 기능(Claude Code auto-memory, Codex `/goal`, Antigravity Knowledge Items)과 평범한 CI가 대체합니다. 참조용 설치는 계속 가능합니다. **최종 버전: v1.23.0.** 전체 사유는 **[DEPRECATED.md](DEPRECATED.md)** 참고.
+
 <p align="center">
   <a href="https://github.com/chquandogong/mission-spec/blob/main/README.md">English</a> | 한국어 | <a href="https://github.com/chquandogong/mission-spec/blob/main/README.zh.md">中文</a>
 </p>
@@ -35,23 +38,23 @@ Mission Spec은 orchestration framework가 아닙니다. 기존 하네스 위에
 
 ## 한눈에 보기
 
-| 계층 | 제공하는 것 |
-| --- | --- |
-| Contract | `mission.yaml`에 목표, 제약, 완료 조건, design reference를 기록합니다. |
-| Evaluation | `evals[]` + `done_when_refs[]`로 automated, manual, LLM-eval, LLM-judge gate를 지원합니다. |
-| Reporting | CLI/API가 status, eval, report, context, snapshot, backfill 출력을 생성합니다. |
-| Governance | `mission-history.yaml`, MDR, snapshot, architecture/API registry, traceability asset으로 변경 이유를 보존합니다. |
-| Distribution | sigstore provenance가 붙은 npm package와 Claude Code plugin/skill bundle을 제공합니다. |
+| 계층         | 제공하는 것                                                                                                      |
+| ------------ | ---------------------------------------------------------------------------------------------------------------- |
+| Contract     | `mission.yaml`에 목표, 제약, 완료 조건, design reference를 기록합니다.                                           |
+| Evaluation   | `evals[]` + `done_when_refs[]`로 automated, manual, LLM-eval, LLM-judge gate를 지원합니다.                       |
+| Reporting    | CLI/API가 status, eval, report, context, snapshot, backfill 출력을 생성합니다.                                   |
+| Governance   | `mission-history.yaml`, MDR, snapshot, architecture/API registry, traceability asset으로 변경 이유를 보존합니다. |
+| Distribution | sigstore provenance가 붙은 npm package와 Claude Code plugin/skill bundle을 제공합니다.                           |
 
 ## 빠른 링크
 
-| 필요 | 시작 위치 |
-| --- | --- |
-| 설치 또는 CLI 실행 | [5분 설치 가이드](#5분-설치-가이드) |
-| TypeScript에서 사용 | [사용법](#사용법) |
-| 완료 gate 이해 | [명시적 gate 연결](#명시적-gate-연결-v1210) |
-| 프로젝트 이력 감사 | [Living Asset Registry](#living-asset-registry-v150)와 [`mission-history.yaml`](mission-history.yaml) |
-| 긴 문서 탐색 | [문서 인덱스](https://github.com/chquandogong/mission-spec/blob/main/DOCUMENTATION.md) |
+| 필요                | 시작 위치                                                                                             |
+| ------------------- | ----------------------------------------------------------------------------------------------------- |
+| 설치 또는 CLI 실행  | [5분 설치 가이드](#5분-설치-가이드)                                                                   |
+| TypeScript에서 사용 | [사용법](#사용법)                                                                                     |
+| 완료 gate 이해      | [명시적 gate 연결](#명시적-gate-연결-v1210)                                                           |
+| 프로젝트 이력 감사  | [Living Asset Registry](#living-asset-registry-v150)와 [`mission-history.yaml`](mission-history.yaml) |
+| 긴 문서 탐색        | [문서 인덱스](https://github.com/chquandogong/mission-spec/blob/main/DOCUMENTATION.md)                |
 
 ## 핵심 파이프라인
 

@@ -1,3 +1,6 @@
+> [!WARNING]
+> **Deprecated & archived (2026-06-29).** Mission Spec is no longer maintained. Its purpose is now covered by native agent-CLI features (Claude Code auto-memory, Codex `/goal`, Antigravity Knowledge Items) plus ordinary CI. The package remains installable for reference. **Final version: v1.23.0.** See **[DEPRECATED.md](DEPRECATED.md)** for the full rationale.
+
 <p align="center">
   English | <a href="https://github.com/chquandogong/mission-spec/blob/main/README.ko.md">한국어</a> | <a href="https://github.com/chquandogong/mission-spec/blob/main/README.zh.md">中文</a>
 </p>
@@ -35,23 +38,23 @@ Mission Spec is not an orchestration framework. It is a portable, run-scoped tas
 
 ## At a Glance
 
-| Layer | What it provides |
-| --- | --- |
-| Contract | `mission.yaml` captures goal, constraints, completion criteria, and design references. |
-| Evaluation | `evals[]` + `done_when_refs[]` support automated, manual, LLM-eval, and LLM-judge gates. |
-| Reporting | CLI/API commands produce status, eval, report, context, snapshot, and backfill outputs. |
-| Governance | `mission-history.yaml`, MDRs, snapshots, architecture/API registries, and traceability assets preserve why the contract changed. |
-| Distribution | npm package with sigstore provenance plus a Claude Code plugin/skill bundle. |
+| Layer        | What it provides                                                                                                                 |
+| ------------ | -------------------------------------------------------------------------------------------------------------------------------- |
+| Contract     | `mission.yaml` captures goal, constraints, completion criteria, and design references.                                           |
+| Evaluation   | `evals[]` + `done_when_refs[]` support automated, manual, LLM-eval, and LLM-judge gates.                                         |
+| Reporting    | CLI/API commands produce status, eval, report, context, snapshot, and backfill outputs.                                          |
+| Governance   | `mission-history.yaml`, MDRs, snapshots, architecture/API registries, and traceability assets preserve why the contract changed. |
+| Distribution | npm package with sigstore provenance plus a Claude Code plugin/skill bundle.                                                     |
 
 ## Quick Links
 
-| Need | Start here |
-| --- | --- |
-| Install or run the CLI | [5-Minute Installation Guide](#5-minute-installation-guide) |
-| Use from TypeScript | [Usage](#usage) |
-| Understand completion gates | [Explicit gate linkage](#explicit-gate-linkage-v1210) |
-| Audit the project history | [Living Asset Registry](#living-asset-registry-v150) and [`mission-history.yaml`](mission-history.yaml) |
-| Navigate the long-form docs | [Documentation index](https://github.com/chquandogong/mission-spec/blob/main/DOCUMENTATION.md) |
+| Need                        | Start here                                                                                              |
+| --------------------------- | ------------------------------------------------------------------------------------------------------- |
+| Install or run the CLI      | [5-Minute Installation Guide](#5-minute-installation-guide)                                             |
+| Use from TypeScript         | [Usage](#usage)                                                                                         |
+| Understand completion gates | [Explicit gate linkage](#explicit-gate-linkage-v1210)                                                   |
+| Audit the project history   | [Living Asset Registry](#living-asset-registry-v150) and [`mission-history.yaml`](mission-history.yaml) |
+| Navigate the long-form docs | [Documentation index](https://github.com/chquandogong/mission-spec/blob/main/DOCUMENTATION.md)          |
 
 ## Core Pipeline
 
